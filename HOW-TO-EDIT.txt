@@ -1,0 +1,55 @@
+Pacifique Nsabumukiza: portfolio
+https://paccywebdev.github.io/Pacifique-Nsabumukiza/
+
+Plain HTML, CSS and JavaScript. No framework and no build step.
+
+index.html            the portfolio
+single.html           the Paccy Developer studio page
+assets/css/site.css   all styles; the colours are at the top (light, then dark)
+assets/js/site.js     animation, dark mode, languages, certificate ring, projects, 3D mouse, form
+assets/js/i18n.js     French and Turkish texts
+assets/img, icons     optimised images (WebP) and tool icons
+assets/fonts          self-hosted fonts
+
+Change a text
+  English is in the HTML. Look at its data-t="..." key, then change the same
+  key in assets/js/i18n.js for French and Turkish.
+
+Add a certificate
+  Save three WebP files in assets/img/certs: name.webp (up to 1500 px wide),
+  name-m.webp (900 x 630) and name-s.webp (600 x 420). Copy one <li> in the
+  certificates section of index.html, and add its "cert.name" text to
+  assets/js/i18n.js.
+
+Contact form
+  Messages are sent to your Gmail through formsubmit.co (free, no account).
+  The first message sent from the live site makes FormSubmit email you an
+  activation link. Click it once. To change the address, replace it in
+  index.html and assets/js/site.js.
+
+Link to one language
+  Add ?lang=fr, ?lang=tr or ?lang=en to the address.
+
+Change a skill
+  In index.html find the skills list. Change both numbers in data-dial="75"
+  and --v:75, and the number shown inside <strong>.
+
+Change the picture at the top
+  Replace assets/img/hero-896.webp and hero-600.webp, keeping the same names
+  and sizes. The About portrait is studio-640.webp and studio-440.webp.
+
+Add a project
+  In index.html copy one <li class="proj" ...> in the projects section, give it
+  a new data-project name and change its texts. Everything inside
+  <div class="info"> shows when the project is opened. Put its picture
+  (1200 x 675, WebP) in assets/img/work. Add the French and Turkish texts at
+  the end of assets/js/i18n.js, using the same "p.name" keys.
+
+Add a prize
+  Copy one <li> in the "Recognition and prizes" section of index.html.
+
+Icons
+  They are in assets/icons, one SVG for each tool.
+
+Put it online
+  Commit and push the whole folder to GitHub. GitHub Pages updates by itself.

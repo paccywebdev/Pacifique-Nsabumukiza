@@ -1,1194 +1,329 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
-	<title>Paccy website</title>
-	<meta charset="utf-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-	
-	<link href="https://fonts.googleapis.com/css?family=Poppins:100,200,300,400,500,600,700,800,900" rel="stylesheet">
-
-	<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
-
-	<link rel="stylesheet" href="css/animate.css">
-	
-	<link rel="stylesheet" href="css/owl.carousel.min.css">
-	<link rel="stylesheet" href="css/owl.theme.default.min.css">
-	<link rel="stylesheet" href="css/magnific-popup.css">
-	
-	<link rel="stylesheet" href="css/flaticon.css">
-	<link rel="stylesheet" href="css/style.css">
-	<!-- the browser icon -->
-	<link rel="icon" sizes="32x32" href="images/mylogo.jpg" type="image/png">
-	<link rel="icon" sizes="16x16" href="images/mylogo.jpg" type="image/png">
-
-</head>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-LGN7MEN5KM"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-t="title">Pacifique Nsabumukiza, computer engineer and developer</title>
+<meta name="description" data-t-content="desc" content="Portfolio of Pacifique Nsabumukiza, a computer engineering student in Türkiye building embedded systems, AI and web products.">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://paccywebdev.github.io/Pacifique-Nsabumukiza/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pacifique Nsabumukiza, computer engineer and developer">
+<meta property="og:description" content="Portfolio of Pacifique Nsabumukiza, a computer engineering student in Türkiye building embedded systems, AI and web products.">
+<meta property="og:url" content="https://paccywebdev.github.io/Pacifique-Nsabumukiza/">
+<meta property="og:image" content="https://paccywebdev.github.io/Pacifique-Nsabumukiza/assets/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/icon-180.png">
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-LGN7MEN5KM');
+/* Runs before the first paint so the right theme shows at once */
+(function(d){d.classList.add("js");var t;try{t=localStorage.getItem("theme")}catch(e){}
+if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";
+d.dataset.theme=t;if(t==="dark")document.querySelector("meta[name=theme-color]").content="#121212"})(document.documentElement)
 </script>
-
-<body data-spy="scroll" data-target=".site-navbar-target" data-offset="300">
-	
-	
-	<nav class="navbar navbar-expand-lg 5navbar-dark ftco_navbar bg-dark ftco-navbar-light site-navbar-target" id="ftco-navbar">
-		<div class="container">
-			<a class="navbar-brand" href="index.html">Paccy<span>.</span></a>
-			<button class="navbar-toggler js-fh5co-nav-toggle fh5co-nav-toggle" type="button" data-toggle="collapse" data-target="#ftco-nav" aria-controls="ftco-nav" aria-expanded="false" aria-label="Toggle navigation">
-				<span class="oi oi-menu"></span> Menu
-			</button>
-
-			<div class="collapse navbar-collapse" id="ftco-nav">
-				<ul class="navbar-nav nav ml-auto">
-					<li class="nav-item"><a href="#home-section" class="nav-link"><span>Home</span></a></li>
-					<li class="nav-item"><a href="#about-section" class="nav-link"><span>About</span></a></li>
-					<li class="nav-item"><a href="#skills-section" class="nav-link"><span>Skills</span></a></li>
-					<li class="nav-item"><a href="#services-section" class="nav-link"><span>Experience</span></a></li>
-					<li class="nav-item"><a href="#projects-section" class="nav-link"><span>Certifications</span></a></li>
-					<li class="nav-item"><a href="#blog-section" class="nav-link"><span>Blog</span></a></li>
-					<li class="nav-item"><a href="#contact-section" class="nav-link"><span>Contact</span></a></li>
-				</ul>
-			</div>
-		</div>
-	</nav>
-	<section id="home-section" class="hero">
-		<div class="home-slider owl-carousel">
-			<div class="slider-item">
-				<div class="overlay"></div>
-				<div class="container-fluid px-md-0">
-					<div class="row d-md-flex no-gutters slider-text align-items-end justify-content-end" data-scrollax-parent="true">
-						<div class="one-third order-md-last img" style="background-image:url(images/mylogo.jpg);">
-							<div class="overlay"></div>
-							<div class="overlay-1"></div>
-						</div>
-						<div class="one-forth d-flex  align-items-center ftco-animate" data-scrollax=" properties: { translateY: '70%' }">
-							<div class="text">
-								<span class="subheading">Hello! This is Pacifique</span>
-								<h1 class="mb-4 mt-3">Comp. Eng Student <span>UI/UX</span> Web developer &amp; AI enthusiast</h1>
-								<p><a href="https://storymaps.arcgis.com/stories/71c15c705b0a462399f02cf5fa6f46d7" class="btn btn-primary">Visit My Publication</a> <a href="images/Pacifique_FUTURISTIC CV.pdf" class="btn btn-primary btn-outline-primary">Download CV</a></p>
-							</div>
-						</div>
-					</div>
-				</div>
-			</div>
-
-			<div class="slider-item">
-				<div class="overlay"></div>
-				<div class="container-fluid px-md-0">
-					<div class="row d-flex no-gutters slider-text align-items-end justify-content-end" data-scrollax-parent="true">
-						<div class="one-third order-md-last img" style="background-image:url(images/image\ copy.png);">
-							<div class="overlay"></div>
-							<div class="overlay-1"></div>
-						</div>
-						<div class="one-forth d-flex align-items-center ftco-animate" data-scrollax=" properties: { translateY: '70%' }">
-							<div class="text">
-								<!-- I made changes to the cv which is much more well looking and good designed-->
-								<span class="subheading">I Design &amp; Build & deploy futuristic Brands & Softwares</span>
-								<h1 class="mb-4 mt-3">Hi, I am <span>Pacifique</span> Welcome to my Portfolio.</h1>
-								<p><a href="mailto:sabumukizapaci89@gmail.com" class="btn btn-primary">Hire me</a> <a href="images/Pacifique_FUTURISTIC CV.pdf" class="btn btn-primary btn-outline-primary">Download CV</a></p>
-							</div>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-	</section>
-
-	<section class="ftco-counter img bg-light" id="section-counter">
-		<div class="container">
-			<div class="row">
-				<div class="col-md-3 justify-content-center counter-wrap ftco-animate">
-					<div class="block-18 d-flex">
-						<div class="icon d-flex justify-content-center align-items-center">
-							<span class="flaticon-suitcase"></span>
-						</div>
-						<div class="text">
-							<strong class="number" data-number="20">0</strong>
-							<span>Project Completed</span>
-						</div>
-					</div>
-				</div>
-				<div class="col-md-3 justify-content-center counter-wrap ftco-animate">
-					<div class="block-18 d-flex">
-						<div class="icon d-flex justify-content-center align-items-center">
-							<span class="flaticon-loyalty"></span>
-						</div>
-						<div class="text">
-							<strong class="number" data-number="15">0</strong>
-							<span>Happy Clients</span>
-						</div>
-					</div>
-				</div>
-				<div class="col-md-3 justify-content-center counter-wrap ftco-animate">
-					<div class="block-18 d-flex">
-						<div class="icon d-flex justify-content-center align-items-center">
-							<span class="flaticon-coffee"></span>
-						</div>
-						<div class="text">
-							<strong class="number" data-number="65">0</strong>
-							<span>Cups of coffee</span>
-						</div>
-					</div> 
-				</div>
-				<div class="col-md-3 justify-content-center counter-wrap ftco-animate">
-					<div class="block-18 d-flex">
-						<div class="icon d-flex justify-content-center align-items-center">
-							<span class="flaticon-calendar"></span>
-						</div>
-						<div class="text">
-							<strong class="number" data-number="3">0</strong>
-							<span>Years experienced</span>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-	</section>
-
-	<section class="ftco-about ftco-section ftco-no-pt ftco-no-pb" id="about-section">
-		<div class="container">
-			<div class="row d-flex no-gutters">
-				<div class="col-md-6 col-lg-5 d-flex">
-					<div class="img-about img d-flex align-items-stretch">
-						<div class="overlay"></div>
-						<div class="img d-flex align-self-stretch align-items-center" style="background-image:url(images/image.png);">
-						</div>
-					</div>
-				</div>
-				<div class="col-md-6 col-lg-7 pl-md-4 pl-lg-5 py-5">
-					<div class="py-md-5">
-						<div class="row justify-content-start pb-3">
-							<div class="col-md-12 heading-section ftco-animate">
-								<span class="subheading">Introduction</span>
-								<h2 class="mb-4" style="font-size: 34px; text-transform: capitalize;">About Me</h2>
-								<p>"Beyond the code, I am a builder. Currently pursuing my degree in Computer Engineering, 
-									I focus on turning abstract ideas into functional, efficient software. Whether 
-									I'm debugging a complex system or collaborating on a new build, I am driven by the challenge 
-									of making technology work better for everyone."</p>
-
-								<ul class="about-info mt-4 px-md-0 px-2">
-									<li class="d-flex"><span>Name:</span> <span>Pacifique Nsabumukiza</span></li>
-									<li class="d-flex"><span>University:</span> <span>Kırıkkale Üniversitesi</span></li>
-									<li class="d-flex"><span>Major:</span> <span>Computer Engineering</span></li>
-									<li class="d-flex"><span>Address:</span> <span>Türkiye, Ankara</span></li>
-									<li class="d-flex"><span>Zip code:</span> <span>7450</span></li>
-									<li class="d-flex"><span>Email:</span> <span>sabumukizapaci89@gmail.com</span></li>
-									<li class="d-flex"><span>Phone: </span> <span>+905011383971</span></li>
-								</ul>
-							</div>
-							<div class="col-md-12">
-								<div class="my-interest d-lg-flex w-100">
-									<div class="interest-wrap d-flex align-items-center">
-										<div class="icon d-flex align-items-center justify-content-center">
-											<span class="flaticon-listening"></span>
-										</div>
-										<div class="text">Music</div>
-									</div>
-									<div class="interest-wrap d-flex align-items-center">
-										<div class="icon d-flex align-items-center justify-content-center">
-											<span class="flaticon-web-programming"></span>
-										</div>
-										<div class="text">Programming</div>
-									</div>
-									<div class="interest-wrap d-flex align-items-center">
-										<div class="icon d-flex align-items-center justify-content-center">
-											<span class="flaticon-computer"></span>
-										</div>
-										<div class="text">Art & Design </div>
-									</div>
-									<div class="interest-wrap d-flex align-items-center">
-										<div class="icon d-flex align-items-center justify-content-center">
-											<span class="flaticon-football"></span>
-										</div>
-										<div class="text">Sports</div>
-									</div>
-								</div>
-							</div>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-	</section>
-	
-	<section class="ftco-section bg-light" id="skills-section">
-		<div class="container">
-			<div class="row justify-content-center pb-5">
-				<div class="col-md-12 heading-section text-center ftco-animate">
-					<span class="subheading">Skills</span>
-					<h2 class="mb-4">My Skills</h2>
-					<p>Always with a passion for learning, improving & innovating</p>
-				</div>
-			</div>
-			<div class="row progress-circle mb-5">
-				<div class="col-lg-4 mb-4">
-					<div class="bg-white rounded-lg shadow p-4">
-						<h2 class="h5 font-weight-bold text-center mb-4">HTML</h2>
-
-						<!-- Progress bar 1 -->
-						<div class="progress mx-auto" data-value='75'>
-							<span class="progress-left">
-								<span class="progress-bar border-primary"></span>
-							</span>
-							<span class="progress-right">
-								<span class="progress-bar border-primary"></span>
-							</span>
-							<div class="progress-value w-100 h-100 rounded-circle d-flex align-items-center justify-content-center">
-								<div class="h2 font-weight-bold">75<sup class="small">%</sup></div>
-							</div>
-						</div>
-						<!-- END -->
-
-						<!-- Demo info -->
-						<div class="row text-center mt-4">
-							<div class="col-6 border-right">
-								<div class="h4 font-weight-bold mb-0">3 years</div><span class="small text-gray">experience</span>
-							</div>
-							<div class="col-6">
-								<div class="h4 font-weight-bold mb-0">Intermediate</div><span class="small text-gray">Level of expertise</span>
-							</div>
-						</div>
-						<!-- END -->
-					</div>
-				</div>
-
-				<div class="col-lg-4 mb-4">
-					<div class="bg-white rounded-lg shadow p-4">
-						<h2 class="h5 font-weight-bold text-center mb-4">CSS</h2>
-
-						<!-- Progress bar 1 -->
-						<div class="progress mx-auto" data-value='70'>
-							<span class="progress-left">
-								<span class="progress-bar border-primary"></span>
-							</span>
-							<span class="progress-right">
-								<span class="progress-bar border-primary"></span>
-							</span>
-							<div class="progress-value w-100 h-100 rounded-circle d-flex align-items-center justify-content-center">
-								<div class="h2 font-weight-bold">70<sup class="small">%</sup></div>
-							</div>
-						</div>
-						<!-- END -->
-
-						<!-- Demo info -->
-						<div class="row text-center mt-4">
-							<div class="col-6 border-right">
-								<div class="h4 font-weight-bold mb-0">3 years</div><span class="small text-gray">experience</span>
-							</div>
-							<div class="col-6">
-								<div class="h4 font-weight-bold mb-0">Intermediate</div><span class="small text-gray">Level of expertise</span>
-							</div>
-						</div>
-						<!-- END -->
-					</div>
-				</div>
-
-				<div class="col-lg-4 mb-4">
-					<div class="bg-white rounded-lg shadow p-4">
-						<h2 class="h5 font-weight-bold text-center mb-4">Python</h2>
-
-						<!-- Progress bar 1 -->
-						<div class="progress mx-auto" data-value='70'>
-							<span class="progress-left">
-								<span class="progress-bar border-primary"></span>
-							</span>
-							<span class="progress-right">
-								<span class="progress-bar border-primary"></span>
-							</span>
-							<div class="progress-value w-100 h-100 rounded-circle d-flex align-items-center justify-content-center">
-								<div class="h2 font-weight-bold">70<sup class="small">%</sup></div>
-							</div>
-						</div>
-						<!-- END -->
-
-						<!-- Demo info -->
-						<div class="row text-center mt-4">
-							<div class="col-6 border-right">
-								<div class="h4 font-weight-bold mb-0">3 years</div><span class="small text-gray">experience</span>
-							</div>
-							<div class="col-6">
-								<div class="h4 font-weight-bold mb-0">Intermediate</div><span class="small text-gray">Level of expertise</span>
-							</div>
-						</div>
-						<!-- END -->
-					</div>
-				</div>
-
-				<div class="col-lg-4 mb-4">
-					<div class="bg-white rounded-lg shadow p-4">
-						<h2 class="h5 font-weight-bold text-center mb-4">C#</h2>
-
-						<!-- Progress bar 1 -->
-						<div class="progress mx-auto" data-value='65'>
-							<span class="progress-left">
-								<span class="progress-bar border-primary"></span>
-							</span>
-							<span class="progress-right">
-								<span class="progress-bar border-primary"></span>
-							</span>
-							<div class="progress-value w-100 h-100 rounded-circle d-flex align-items-center justify-content-center">
-								<div class="h2 font-weight-bold">65<sup class="small">%</sup></div>
-							</div>
-						</div>
-						<!-- END -->
-
-						<!-- Demo info -->
-						<div class="row text-center mt-4">
-							<div class="col-6 border-right">
-								<div class="h4 font-weight-bold mb-0">2 years</div><span class="small text-gray">experience</span>
-							</div>
-							<div class="col-6">
-								<div class="h4 font-weight-bold mb-0">Intermediate</div><span class="small text-gray">Level of expertise</span>
-							</div>
-						</div>
-						<!-- END -->
-					</div>
-				</div>
-
-				<div class="col-lg-4 mb-4">
-					<div class="bg-white rounded-lg shadow p-4">
-						<h2 class="h5 font-weight-bold text-center mb-4">MySQL| SQL Lite </h2>
-
-						<!-- Progress bar 1 -->
-						<div class="progress mx-auto" data-value='60'>
-							<span class="progress-left">
-								<span class="progress-bar border-primary"></span>
-							</span>
-							<span class="progress-right">
-								<span class="progress-bar border-primary"></span>
-							</span>
-							<div class="progress-value w-100 h-100 rounded-circle d-flex align-items-center justify-content-center">
-								<div class="h2 font-weight-bold">60<sup class="small">%</sup></div>
-							</div>
-						</div>
-						<!-- END -->
-
-						<!-- Demo info -->
-						<div class="row text-center mt-4">
-							<div class="col-6 border-right">
-								<div class="h4 font-weight-bold mb-0">6 month</div><span class="small text-gray">Experience</span>
-							</div>
-							<div class="col-6">
-								<div class="h4 font-weight-bold mb-0">Intermediate</div><span class="small text-gray">Level of expertise</span>
-							</div>
-						</div>
-						<!-- END -->
-					</div>
-				</div>
-
-
-				<div class="col-lg-4 mb-4">
-					<div class="bg-white rounded-lg shadow p-4">
-						<h2 class="h5 font-weight-bold text-center mb-4">Kicad</h2>
-
-						<!-- Progress bar 1 -->
-						<div class="progress mx-auto" data-value='50'>
-							<span class="progress-left">
-								<span class="progress-bar border-primary"></span>
-							</span>
-							<span class="progress-right">
-								<span class="progress-bar border-primary"></span>
-							</span>
-							<div class="progress-value w-100 h-100 rounded-circle d-flex align-items-center justify-content-center">
-								<div class="h2 font-weight-bold">50<sup class="small">%</sup></div>
-							</div>
-						</div>
-						<!-- END -->
-
-						<!-- Demo info -->
-						<div class="row text-center mt-4">
-							<div class="col-6 border-right">
-								<div class="h4 font-weight-bold mb-0">3 month</div><span class="small text-gray">Experience</span>
-							</div>
-							<div class="col-6">
-								<div class="h4 font-weight-bold mb-0">Intermediate</div><span class="small text-gray">Level of expertise</span>
-							</div>
-						</div>
-						<!-- END -->
-					</div>
-				</div>
-
-
-
-
-				<div class="col-lg-4 mb-4">
-					<div class="bg-white rounded-lg shadow p-4">
-						<h2 class="h5 font-weight-bold text-center mb-4">WordPress</h2>
-
-						<!-- Progress bar 1 -->
-						<div class="progress mx-auto" data-value='73'>
-							<span class="progress-left">
-								<span class="progress-bar border-primary"></span>
-							</span>
-							<span class="progress-right">
-								<span class="progress-bar border-primary"></span>
-							</span>
-							<div class="progress-value w-100 h-100 rounded-circle d-flex align-items-center justify-content-center">
-								<div class="h2 font-weight-bold">73<sup class="small">%</sup></div>
-							</div>
-						</div>
-						<!-- END -->
-
-						<!-- Demo info -->
-						<div class="row text-center mt-4">
-							<div class="col-6 border-right">
-								<div class="h4 font-weight-bold mb-0">1 year </div><span class="small text-gray">Experience</span>
-							</div>
-							<div class="col-6">
-								<div class="h4 font-weight-bold mb-0">Intermediate</div><span class="small text-gray">Level of expertise</span>
-							</div>
-						</div>
-						<!-- END -->
-					</div>
-				</div>
-
-
-				<div class="col-lg-4 mb-4">
-					<div class="bg-white rounded-lg shadow p-4">
-						<h2 class="h5 font-weight-bold text-center mb-4">n8n Automation </h2>
-
-						<!-- Progress bar 1 -->
-						<div class="progress mx-auto" data-value='40'>
-							<span class="progress-left">
-								<span class="progress-bar border-primary"></span>
-							</span>
-							<span class="progress-right">
-								<span class="progress-bar border-primary"></span>
-							</span>
-							<div class="progress-value w-100 h-100 rounded-circle d-flex align-items-center justify-content-center">
-								<div class="h2 font-weight-bold">40<sup class="small">%</sup></div>
-							</div>
-						</div>
-						<!-- END -->
-
-						<!-- Demo info -->
-						<div class="row text-center mt-4">
-							<div class="col-6 border-right">
-								<div class="h4 font-weight-bold mb-0">2 month</div><span class="small text-gray">Experience</span>
-							</div>
-							<div class="col-6">
-								<div class="h4 font-weight-bold mb-0">Intermediate</div><span class="small text-gray">Level of expertise</span>
-							</div>
-						</div>
-						<!-- END -->
-					</div>
-				</div>
-
-				<div class="col-lg-4 mb-4">
-					<div class="bg-white rounded-lg shadow p-4">
-						<h2 class="h5 font-weight-bold text-center mb-4">JavaScript</h2>
-
-						<!-- Progress bar 1 -->
-						<div class="progress mx-auto" data-value='35'>
-							<span class="progress-left">
-								<span class="progress-bar border-primary"></span>
-							</span>
-							<span class="progress-right">
-								<span class="progress-bar border-primary"></span>
-							</span>
-							<div class="progress-value w-100 h-100 rounded-circle d-flex align-items-center justify-content-center">
-								<div class="h2 font-weight-bold">35<sup class="small">%</sup></div>
-							</div>
-						</div>
-						<!-- END -->
-
-						<!-- Demo info -->
-						<div class="row text-center mt-4">
-							<div class="col-6 border-right">
-								<div class="h4 font-weight-bold mb-0">3 month</div><span class="small text-gray">Experience</span>
-							</div>
-							<div class="col-6">
-								<div class="h4 font-weight-bold mb-0">Intermediate</div><span class="small text-gray">Level of expertise</span>
-							</div>
-						</div>
-						<!-- END -->
-					</div>
-				</div>
-			</div>
-		</div>
-	</section>
-
-	<section class="ftco-section" id="services-section">
-		<div class="container">
-			<div class="row justify-content-center">
-				<div class="col-md-12 heading-section text-center ftco-animate mb-5">
-					<span class="subheading">I am great at</span>
-					<h2 class="mb-4">Areas of Expertise & Experience</h2>
-					<p>With a deep-seated belief in the power of innovation to improve lives,
-						 I am dedicated to developing intelligent 
-						technologies as a budding Embedded Software Developer and aspiring AI Engineer.</p>
-				</div>
-			</div>
-
-			<div class="row">
-				<div class="col-md-6 col-lg-3">
-					<div class="media block-6 services d-block bg-white rounded-lg shadow ftco-animate">
-						<div class="icon d-flex align-items-center justify-content-center"><span class="flaticon-3d-design"></span></div>
-						<div class="media-body">
-							<h3 class="heading mb-3">Libraries & Frameworks</h3>
-							<p>Skilled in developing data-driven solutions using NumPy, Pandas, scikit-learn, and OpenCV, with a focus on intuitive 
-								front-end design via React. I am currently advancing my capabilities in deep learning with TensorFlow and backend engineering within the .NET ecosystem.
-								
-							</p>
-						</div>
-					</div> 
-				</div>
-				<div class="col-md-6 col-lg-3">
-					<div class="media block-6 services d-block bg-white rounded-lg shadow ftco-animate">
-						<div class="icon shadow d-flex align-items-center justify-content-center"><span class="flaticon-app-development"></span></div>
-						<div class="media-body">
-							<h3 class="heading mb-3">Embedded Systems Engineering</h3>
-							<p>My work centers on the seamless integration of hardware and software within embedded environments. Utilizing C++ to program ESP32, Arduino, and Raspberry Pi, I engineer autonomous 
-								robotics and custom automation solutions from the initial PCB design to final system deployment.</p>
-						</div>
-					</div> 
-				</div>
-				<div class="col-md-6 col-lg-3">
-					<div class="media block-6 services d-block bg-white rounded-lg shadow ftco-animate">
-						<div class="icon shadow d-flex align-items-center justify-content-center"><span class="flaticon-web-programming"></span></div>
-						<div class="media-body">
-							<h3 class="heading mb-3">Web & App Development</h3>
-							<p>I specialize in building end-to-end web applications, combining a strong foundation in HTML, CSS, and JavaScript with a focus on React for creating high-performance
-								 user interfaces. On the backend, I leverage C#, Git & Github, and Python to build secure, efficient systems, and I am currently advancing my capabilities in the ASP.NET ecosystem 
-								 to deliver enterprise-grade web solutions.</p>
-						</div>
-					</div> 
-				</div>
-				<div class="col-md-6 col-lg-3">
-					<div class="media block-6 services d-block bg-white rounded-lg shadow ftco-animate">
-						<div class="icon shadow d-flex align-items-center justify-content-center"><span class="flaticon-branding"></span></div>
-						<div class="media-body">
-							<h3 class="heading mb-3">Automation </h3>
-							<p>I engineer intelligent automation by leveraging n8n to orchestrate complex, event-driven workflows. I specialize in integrating disparate APIs and web services into unified ecosystems,
-								 prioritizing operational efficiency and data integrity across all platforms.</p>
-
-						</div>
-					</div> 
-				</div>
-			</div>
-
-			<div class="row">
-				<div class="col-md-6 col-lg-3">
-					<div class="media block-6 services d-block bg-white rounded-lg shadow ftco-animate">
-						<div class="icon shadow d-flex align-items-center justify-content-center"><span class="flaticon-computer"></span></div>
-						<div class="media-body">
-							<h3 class="heading mb-3">Hardware Engineering</h3>
-							<p>Implementing end-to-end electronic systems, I translate conceptual ideas into high-end PCB designs using KiCad. My process prioritizes in-depth electronic analysis and schematic integrity,
-								 transitioning seamlessly from rapid prototyping to production-ready hardware implementation.</p>
-						</div>
-					</div> 
-				</div>
-				<div class="col-md-6 col-lg-3">
-					<div class="media block-6 services d-block bg-white rounded-lg shadow ftco-animate">
-						<div class="icon shadow d-flex align-items-center justify-content-center"><span class="flaticon-vector"></span></div>
-						<div class="media-body">
-							<h3 class="heading mb-3">Artificial Intelligence & Machine Learning</h3>
-							<p>I build end-to-end AI solutions, bridging the gap between raw data and intelligent action. By integrating the power of NumPy, Pandas, and scikit-learn for robust analysis with OpenCV for computer vision,
-								 I build systems that perceive and predict. I am currently scaling these capabilities through TensorFlow, focusing on the development of deep learning models that drive autonomous and automated systems.</p>
-						</div>
-					</div> 
-				</div>
-				<div class="col-md-6 col-lg-3">
-					<div class="media block-6 services d-block bg-white rounded-lg shadow ftco-animate">
-						<div class="icon shadow d-flex align-items-center justify-content-center"><span class="flaticon-vector"></span></div>
-						<div class="media-body">
-							<h3 class="heading mb-3">Graphic Design</h3>
-							<p>I bridge the gap between technical functionality and visual aesthetics. Leveraging the Adobe Creative Suite(Lightroom & Photoshop), Canva, and PicsArt, I deliver professional-grade digital assets and agile branding.
-								 I am currently deepening my expertise in Figma to design modern, user-centric interfaces (UX) that elevate my web and application development projects.</p>
-						</div>
-					</div> 
-				</div>
-				<div class="col-md-6 col-lg-3">
-					<div class="media block-6 services d-block bg-white rounded-lg shadow ftco-animate">
-						<div class="icon shadow d-flex align-items-center justify-content-center"><span class="flaticon-zoom"></span></div>
-						<div class="media-body">
-							<h3 class="heading mb-3">Community Engagement & Leadership</h3>
-							<p>Beyond engineering, I am dedicated to community impact and leadership. As a representative of the MOIC Club at Kırıkkale University, I advocate for social responsibility through organized community service and teamwork-driven projects.
-								 I focus on bridging diverse perspectives to build a more engaged and collaborative campus environment.</p>
-						</div>
-					</div> 
-				</div>
-			</div>
-		</div>
-	</section>
-
-	<section class="ftco-hireme">
-		<div class="container">
-			<div class="row justify-content-between">
-				<div class="col-md-8 col-lg-8 d-flex align-items-center">
-					<div class="w-100 py-4">
-						<h2>Have a project in your mind?</h2>
-						<p>Do you have any idea or a project to discuss? We deliver reliable assistance designed around your priorities.</p>
-						<p class="mb-0"><a href="mailto:sabumukizapaci@gmail.com" class="btn btn-white py-3 px-4">Contact me</a></p>
-					</div>
-				</div>
-				<div class="col-md-4 col-lg-4 d-flex align-items-end">
-					<img src="images/ousmane.jpg" class="img-fluid" alt="">
-				</div
-			</div>
-		</div>
-	</section>
-
-	<section class="ftco-section ftco-project" id="projects-section">
-		<div class="container-fluid px-md-4">
-			<div class="row justify-content-center pb-5">
-				<div class="col-md-12 heading-section text-center ftco-animate">
-					<span class="subheading">Accomplishments & Recognition</span>
-					<h2 class="mb-4">Certificatifications</h2>
-					<p>"I believe the foundation of a great engineer lies at the intersection of certified expertise and hands-on execution. 
-						My journey is defined by bridging this gap by combining rigorous certification with the practical development of complex projects,
-						 which you can explore in my dedicated projects page I'm building".</p>
-				</div>
-			</div>
-			<div class="row">
-				<div class="col-md-3">
-					<div class="project img shadow ftco-animate d-flex justify-content-center align-items-center" style="background-image: url(images/Robotics\ Certificate.png);">
-						<div class="overlay"></div>
-						<div class="text text-center p-4">
-							<h3><a href="#">Branding &amp; Illustration Design</a></h3>
-							<span>Web Design</span>
-						</div>
-					</div>
-				</div>
-
-
-
-				<div class="col-md-3">
-					<div class="project img shadow ftco-animate d-flex justify-content-center align-items-center" style="background-image: url(images/IbmAIcertificate.png);">
-						<div class="overlay"></div>
-						<div class="text text-center p-4">
-							<h3><a href="#">IBM &amp; AI Essentials</a></h3>
-							<span>Artificial Intelligence</span>
-						</div>
-					</div>
-				</div>
-
-
-
-				<div class="col-md-3">
-					<div class="project img shadow ftco-animate d-flex justify-content-center align-items-center" style="background-image: url(images/AI\ with\ IBM.png);">
-						<div class="overlay"></div>
-						<div class="text text-center p-4">
-							<h3><a href="#">AI Essentials</a></h3>
-							<span>Intro to Artificial Intelligence by IBM</span>
-						</div>
-					</div>
-				</div>
-
-				<div class="col-md-3">
-					<div class="project img shadow ftco-animate d-flex justify-content-center align-items-center" style="background-image: url(images/Externship.png);">
-						<div class="overlay"></div>
-						<div class="text text-center p-4">
-							<h3><a href="#">Externship</a></h3>
-							<span>Nationaal Geographic Externship</span>
-						</div>
-					</div>
-				</div>
-
-
-				
-
-
-
-				<div class="col-md-3">
-					<div class="project img shadow ftco-animate d-flex justify-content-center align-items-center" style="background-image: url(images/Tujengecertificate.png);">
-						<div class="overlay"></div>
-						<div class="text text-center p-4">
-							<h3><a href="#">Tujenge  &amp; Scholars program</a></h3>
-							<span>University Preparation gap's year</span>
-						</div>
-					</div>
-				</div>
-
-
-
-				<div class="col-md-3">
-					<div class="project img shadow ftco-animate d-flex justify-content-center align-items-center" style="background-image: url(images/makine.png);">
-						<div class="overlay"></div>
-						<div class="text text-center p-4">
-							<h3><a href="#">ML</a></h3>
-							<span>Machine Learning </span>
-						</div>
-					</div>
-				</div>
-
-				<div class="col-md-3">
-					<div class="project img shadow ftco-animate d-flex justify-content-center align-items-center" style="background-image: url(images/Bioinfo.png);">
-						<div class="overlay"></div>
-						<div class="text text-center p-4">
-							<h3><a href="#">BioInformatics</a></h3>
-							<span>Bioinformatics  and  Data processing Certification </span>
-						</div>
-					</div>
-				</div>
-
-				
-
-
-
-				<div class="col-md-3">
-					<div class="project img shadow ftco-animate d-flex justify-content-center align-items-center" style="background-image: url(images/Kaggle\ Badge\ Certificate.png);">
-						<div class="overlay"></div>
-						<div class="text text-center p-4">
-							<h3><a href="#">Kaggle Badge</a></h3>
-							<span>Data Science with python</span>
-						</div>
-					</div>
-				</div>
-
-
-				<div class="col-md-3">
-					<div class="project img shadow ftco-animate d-flex justify-content-center align-items-center" style="background-image: url(images/gelecegi\ KKU\ certificate.png);">
-						<div class="overlay"></div>
-						<div class="text text-center p-4">
-							<h3><a href="#">crafting  &amp; a Bright career</a></h3>
-							<span>Career Development & Networking certification</span>
-						</div>
-					</div>
-				</div>
-
-
-				<div class="col-md-3">
-					<div class="project img shadow ftco-animate d-flex justify-content-center align-items-center" style="background-image: url(images/C1\ certification.png);">
-						<div class="overlay"></div>
-						<div class="text text-center p-4">
-							<h3><a href="#">C1 Certificate</a></h3>
-							<span>Turkish Language Certification</span>
-						</div>
-					</div>
-				</div>
-				
-				
-
-
-
-				<div class="col-md-3">  
-					<div class="project img shadow ftco-animate d-flex justify-content-center align-items-center" style="background-image: url(images/baobabcertificate.png);">  
-						<div class="overlay"></div>
-						<div class="text text-center p-4">
-							<h3><a href="#">Python & &amp; Data Analysis</a></h3>
-							<span>Data Analysis & Visualization </span>
-						</div>   <!-- make the changes I did-->
-					</div>
-				</div>
-
-				<div class="col-md-3">
-					<div class="project img shadow ftco-animate d-flex justify-content-center align-items-center" style="background-image: url(images/google\ dev\ stud.png);">
-						<div class="overlay"></div>
-						<div class="text text-center p-4">
-							<h3><a href="#"> Google dev Student</a></h3>
-							<span>Google developer Student Certification </span>
-						</div>
-					</div>
-				</div>
-
-
-
-				<div class="col-md-3">
-					<div class="project img shadow ftco-animate d-flex justify-content-center align-items-center" style="background-image: url(images/maarif\ .png);">
-						<div class="overlay"></div>
-						<div class="text text-center p-4">
-							<h3><a href="#">Maarif Certification</a></h3>
-							<span>Maarif Education Summit Certification</span>
-						</div>
-					</div>
-				</div>
-
-				<div class="col-md-3">
-					<div class="project img shadow ftco-animate d-flex justify-content-center align-items-center" style="background-image: url(images/career\ summit.png);">
-						<div class="overlay"></div>
-						<div class="text text-center p-4">
-							<h3><a href="#">Internship Career Summit</a></h3>
-							<span>Internship Career Summit </span>
-						</div>
-					</div>
-				</div>
-
-
-
-				<div class="col-md-3">
-					<div class="project img shadow ftco-animate d-flex justify-content-center align-items-center" style="background-image: url(images/AWS\ certificate.png);">
-						<div class="overlay"></div>
-						<div class="text text-center p-4">
-							<h3><a href="#">Cloud   &amp; computing certification </a></h3>
-							<span>Career Development & Networking</span>
-						</div>
-					</div>
-				</div>
-
-
-
-				<div class="col-md-3">
-					<div class="project img shadow ftco-animate d-flex justify-content-center align-items-center" style="background-image: url(images/datacracy\ certificate.png);">
-						<div class="overlay"></div>
-						<div class="text text-center p-4">
-							<h3><a href="#">AI &  Machine Learning &amp;Certification</a></h3>
-							<span>Data Science and Ai essentials</span>
-						</div>
-					</div>
-				</div>
-
-
-
-			</div>
-		</div>
-	</section>
-
-	<section class="ftco-section testimony-section bg-primary">
-		<div class="container">
-			<div class="row justify-content-center pb-5">
-				<div class="col-md-12 heading-section heading-section-white text-center ftco-animate">
-					<span class="subheading">Testimonies</span>
-					<h2 class="mb-4">What client says about?</h2>
-					<p>working with paccy developer, was a great experience. They delivered high-quality work on time and were very responsive to our needs.</p>
-				</div>
-			</div>
-			<div class="row ftco-animate">	
-				<div class="col-md-12">
-					<div class="carousel-testimony owl-carousel">
-						<div class="item">
-							<div class="testimony-wrap py-4">
-								<div class="text">
-									<span class="fa fa-quote-left"></span>
-									<p class="mb-4 pl-5">“Collaborating with Paccy Developer was an excellent experience. The work was delivered on schedule, with impressive quality and consistent responsiveness to our needs.”</p>
-									<div class="d-flex align-items-center">
-										<div class="user-img" style="background-image: url(images/Diallo.jpg)"></div>
-										<div class="pl-3">
-											<p class="name">Ousmane Diallo</p>
-											<span class="position">Islamic Sciences Student</span>
-										</div>
-									</div>
-								</div>
-							</div>
-						</div>
-						<div class="item">
-							<div class="testimony-wrap py-4">
-								<div class="text">
-									<span class="fa fa-quote-left"></span>
-									<p class="mb-4 pl-5">My expectations were exceeded. They delivered high-quality work on time and were very responsive.</p>
-									<div class="d-flex align-items-center">
-										<div class="user-img" style="background-image: url(images/jeanmarie.jpg)"></div>
-										<div class="pl-3">
-											<p class="name">Jean Marie</p>
-											<span class="position">Civil Engineer</span>
-										</div>
-									</div>
-								</div>
-							</div>
-						</div>
-						<div class="item">
-							<div class="testimony-wrap py-4">
-								<div class="text">
-									<span class="fa fa-quote-left"></span>
-									<p class="mb-4 pl-5">I'm such greatfull for Paccy Developer, it was a life-changing experience working with them.</p>
-									<div class="d-flex align-items-center">
-										<div class="user-img" style="background-image: url(images/Lyse.jpg)"></div>
-										<div class="pl-3">
-											<p class="name">Lyse Claudia</p>
-											<span class="position">Software Engineer</span>
-										</div>
-									</div>
-								</div>
-							</div>
-						</div>
-						<div class="item">
-							<div class="testimony-wrap py-4">
-								<div class="text">
-									<span class="fa fa-quote-left"></span>
-									<p class="mb-4 pl-5">I'm happy for the work done by paccy developer group, looking forward to working with them again</p>
-									<div class="d-flex align-items-center">
-										<div class="user-img" style="background-image: url(images/Attalie.jpg)"></div>
-										<div class="pl-3">
-											<p class="name">Alain Attalie</p>
-											<span class="position">Statistician</span>
-										</div>
-									</div>
-								</div>
-							</div>
-						</div>
-						<div class="item">
-							<div class="testimony-wrap py-4">
-								<div class="text">
-									<span class="fa fa-quote-left"></span>
-									<p class="mb-4 pl-5">I can Assure you that the work done by our group is high quality and innovation driven.</p>
-									<div class="d-flex align-items-center">
-										<div class="user-img" style="background-image: url(images/paccy.jpg)"></div>
-										<div class="pl-3">
-											<p class="name">Paccy Developer</p>
-											<span class="position">Founder & Computer Engineer</span>
-										</div>
-									</div>
-								</div>
-							</div>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-	</section>
-
-
-	<section class="ftco-section bg-light" id="blog-section">
-		<div class="container">
-			<div class="row justify-content-center mb-5 pb-5">
-				<div class="col-md-7 heading-section text-center ftco-animate">
-					<span class="subheading">Blog</span>
-					<h2 class="mb-4">Our Blog space</h2>
-						<p>Learn more about Paccy Developer and the latest innovation in the tech industry.</p>
-				</div>
-			</div>
-			<div class="row d-flex">
-				<div class="col-md-4 d-flex ftco-animate">
-					<div class="blog-entry justify-content-end">
-						<a href="single.html" class="block-20" style="background-image: url('images/LLM.png');">
-						</a>
-						<div class="text mt-3 float-right d-block">
-							<div class="d-flex align-items-center mb-3 meta">
-								<p class="mb-0">
-									<span class="mr-2">October 2025</span>
-									<a href="#" class="mr-2">Paccy developer</a>
-									<a href="#" class="meta-chat"><span class="icon-chat"></span></a>
-								</p>
-							</div>
-							<h3 class="heading"><a href="https://thenewstack.io/llm/">Large Language Models</a></h3>
-							<p>Large Language Models (LLMs) represent a transformative advancement in artificial intelligence,
-								 enabling machines to understand, generate, 
-								and interact with human language in increasingly sophisticated ways</p>
-						</div>
-					</div>
-				</div>
-				<div class="col-md-4 d-flex ftco-animate">
-					<div class="blog-entry justify-content-end">
-						<a href="single.html" class="block-20" style="background-image: url('images/Embeded\ systems.png');">
-						</a>
-						<div class="text mt-3 float-right d-block">
-							<div class="d-flex align-items-center mb-3 meta">
-								<p class="mb-0">
-									<span class="mr-2">October 2025</span>
-									<a href="#" class="mr-2">Paccy developer</a>
-									<a href="#" class="meta-chat"><span class="icon-chat"></span></a>
-								</p>
-							</div>
-							<h3 class="heading"><a href="https://www.geeksforgeeks.org/digital-logic/advantages-and-disadvantages-of-embedded-system/">Embedded Systems</a></h3>
-							<p>Embedded systems are specialized computing systems designed to perform dedicated functions within larger mechanical or electrical systems. They are integral to a wide range of applications, from consumer electronics and medical devices to industrial machines and automotive control.</p>
-						</div>
-					</div>
-				</div>
-				<div class="col-md-4 d-flex ftco-animate">
-					<div class="blog-entry">
-						<a href="single.html" class="block-20" style="background-image: url('images/AI.png');">
-						</a>
-						<div class="text mt-3 float-right d-block">
-							<div class="d-flex align-items-center mb-3 meta">
-								<p class="mb-0">
-									<span class="mr-2">July 26, 2025</span>
-									<a href="#" class="mr-2">Paccy developer</a>
-									<a href="#" class="meta-chat"><span class="icon-chat"></span> </a>
-								</p>
-							</div>
-							<h3 class="heading"><a href="https://news.microsoft.com/source/features/ai/6-ways-ai-is-making-a-difference-in-the-world/">How AI is changing the world</a></h3>
-							<p>AI is changing the world in remarkable ways, from improving health care and education to making life easier for people with disabilities. It’s transforming how people live and work, and its ability to analyze large amounts of complex data is enabling scientists to study the Amazon rainforest in Colombia, helping sugar cane farmers optimize crops in India and more.</p>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-	</section>
-
-	<section class="ftco-section contact-section ftco-no-pb" id="contact-section">
-		<div class="container">
-			<div class="row justify-content-center mb-5 pb-3">
-				<div class="col-md-7 heading-section text-center ftco-animate">
-					<span class="subheading">Contact us</span>
-					<h2 class="mb-4">Have a Project?</h2>
-					<p>have any project or idea you want to turn into reality? We are here to make it happen!</p>
-				</div>
-			</div>
-
-			<div class="row block-9">
-				<div class="col-md-8">
-					<form action="#" class="bg-light p-4 p-md-5 contact-form">
-						<div class="row">
-							<div class="col-md-6">
-								<div class="form-group">
-									<input type="text" class="form-control" placeholder="Your Name">
-								</div>
-							</div>
-							<div class="col-md-6">
-								<div class="form-group">
-									<input type="text" class="form-control" placeholder="Your Email">
-								</div>
-							</div>
-							<div class="col-md-12">
-								<div class="form-group">
-									<input type="text" class="form-control" placeholder="Subject">
-								</div>
-							</div>
-							<div class="col-md-12">
-								<div class="form-group">
-									<textarea name="" id="" cols="30" rows="7" class="form-control" placeholder="Message"></textarea>
-								</div>
-							</div>
-							<div class="col-md-12">
-								<div class="form-group">
-									<a href="mailto:sabumukizapaci89@gmail.com" target="_blank"></a><input type="submit" value="Send Message" class="btn btn-primary py-3 px-5">
-									<input type="reset" value="Clear Form" class="btn btn-primary py-3 px-5">
-									
-								</div>
-							</div>
-						</div>
-					</form>
-					<p>
-				</div>
-
-				<div class="col-md-4 d-flex pl-md-5">
-					<div class="row">
-						<div class="dbox w-100 d-flex">
-							<div class="icon d-flex align-items-center justify-content-center">
-								<span class="fa fa-map-marker"></span>
-							</div>
-							<div class="text">
-								<p><span>Address:</span> Ankara, Turkey</p>
-							</div>
-						</div>
-						<div class="dbox w-100 d-flex">
-							<div class="icon d-flex align-items-center justify-content-center">
-								<span class="fa fa-phone"></span>
-							</div>
-							<div class="text">
-								<p><span>Phone:</span> <a href="tel://905011383971">+ 905 011 383 971</a></p>
-							</div>
-						</div>
-						<div class="dbox w-100 d-flex">
-							<div class="icon d-flex align-items-center justify-content-center">
-								<span class="fa fa-paper-plane"></span>
-							</div>
-							<div class="text">
-								<p><span>Email:</span> <a href="mailto:sabumukizapaci89@gmail.com" target="_blank">sabumukizapaci89@gmail.com</a></p>
-							</div>
-						</div>
-						<div class="dbox w-100 d-flex">
-							<div class="icon d-flex align-items-center justify-content-center">
-								<span class="fa fa-globe"></span>
-							</div>
-							<div class="text">
-								<p><span>Website</span> <a href="https://www.linkedin.com/in/pacifique-nsabumukiza-8a9b28276" target="_blank">My linkedin</a></p>
-							</div>
-						</div>
-					</div>
-					<!-- <div id="map" class="map"></div> -->
-				</div>
-			</div>
-		</div>
-	</section>
-	
-
-	<footer class="ftco-footer ftco-section">
-		<div class="container">
-			<div class="row mb-5">
-				<div class="col-md">
-					<div class="ftco-footer-widget mb-4">
-						<h2 class="ftco-heading-2">Lets talk about</h2>
-						<p>if you have any questions or you want to work with us, feel free to reach out!</p>
-						<p><a href="mailto:sabumukizapaci89@gmail.com" class="btn btn-primary">Learn more</a></p>
-					</div>
-				</div>
-				<div class="col-md">
-					<div class="ftco-footer-widget mb-4 ml-md-4">
-						<h2 class="ftco-heading-2">Links</h2>
-						<ul class="list-unstyled">
-							<li><a href="#"><span class="fa fa-chevron-right mr-2"></span>Home</a></li>
-							<li><a href="#about-section"><span class="fa fa-chevron-right mr-2"></span>About</a></li>
-							<li><a href="#services-section"><span class="fa fa-chevron-right mr-2"></span>Services</a></li>
-							<li><a href="#projects-section"><span class="fa fa-chevron-right mr-2"></span>Projects</a></li>
-							<li><a href="#contact-section"><span class="fa fa-chevron-right mr-2"></span>Contact</a></li>
-							<li><a href="single.html"><span class="fa fa-chevron-right mr-2"></span>Paccy Developer Page</a></li>
-						</ul>
-					</div>
-				</div>
-				<div class="col-md">
-					<div class="ftco-footer-widget mb-4">
-						<h2 class="ftco-heading-2">Services</h2>
-						<ul class="list-unstyled">
-							<li><a href="#"><span class="fa fa-chevron-right mr-2"></span>Web Design</a></li>
-							<li><a href="#"><span class="fa fa-chevron-right mr-2"></span>Web Development</a></li>
-							<li><a href="#"><span class="fa fa-chevron-right mr-2"></span>AI and Robotics</a></li>
-							<li><a href="#"><span class="fa fa-chevron-right mr-2"></span>Data Analysis</a></li>
-							<li><a href="#"><span class="fa fa-chevron-right mr-2"></span>Graphic Design</a></li>
-						</ul>
-					</div>
-				</div>
-				<div class="col-md">
-					<div class="ftco-footer-widget mb-4">
-						<h2 class="ftco-heading-2">Have a Question?</h2>
-						<div class="block-23 mb-3">
-							<ul>
-								<li><span class="icon fa fa-map marker"></span><span class="text">Ankara, Turkey</span></li>
-								<li><a href="#"><span class="icon fa fa-phone"></span><span class="text">+90 501 1383971</span></a></li>
-								<li><a href="#"><span class="icon fa fa-paper-plane pr-4"></span><span class="text">sabumukizapaci89@gmail.com</span></a></li>
-							</ul>
-						</div>
-						<ul class="ftco-footer-social list-unstyled mt-2">
-							<li class="ftco-animate"><a href="https://x.com/Nsab_paccy257?s=08"><span class="fa fa-twitter"></span></a></li>
-							<li class="ftco-animate"><a href="https://www.facebook.com/paccy.sabumukiza"><span class="fa fa-facebook"></span> </a></li>
-							<li class="ftco-animate"><a href="https://www.instagram.com/paccy_257/"><span class="fa fa-instagram"></span></a></li>
-							<li class="ftco-animate"><a href="https://github.com/Pacifique24-nsab/"><span class="fa fa-github"></span></a></li>
-							<li class="ftco-animate"><a href="https://www.linkedin.com/in/pacifique-nsabumukiza-8a9b28276/"><span class="fa fa-linkedin"></span></a></li>
-						</ul>
-					</div>
-				</div>
-			</div>
-			<div class="row">
-				<div class="col-md-12 text-center">
-
-					<p><!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
-						Copyright &copy;<script>document.write(new Date().getFullYear());</script> All rights reserved | made by Paccy developer & <a href="https://colorlib.com/wp/templates/" target="_blank"><i class="fa fa-heart" aria-hidden="true"></i> </a>
-						<!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. --></p>
-					</div>
-				</div>
-			</div>
-		</footer>
-		
-		
-
-		<!-- loader -->
-		<div id="ftco-loader" class="show fullscreen"><svg class="circular" width="48px" height="48px"><circle class="path-bg" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke="#eeeeee"/><circle class="path" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke-miterlimit="10" stroke="#F96D00"/></svg></div>
-
-
-		<script src="js/jquery.min.js"></script>
-		<script src="js/jquery-migrate-3.0.1.min.js"></script>
-		<script src="js/popper.min.js"></script>
-		<script src="js/bootstrap.min.js"></script>
-		<script src="js/jquery.easing.1.3.js"></script>
-		<script src="js/jquery.waypoints.min.js"></script>
-		<script src="js/jquery.stellar.min.js"></script>
-		<script src="js/owl.carousel.min.js"></script>
-		<script src="js/jquery.magnific-popup.min.js"></script>
-		<script src="js/jquery.animateNumber.min.js"></script>
-		<script src="js/scrollax.min.js"></script>
-		<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBVWaKrjvy3MaE7SQ74_uJiULgl1JY0H2s&sensor=false"></script>
-		<script src="js/google-map.js"></script>
-		
-		<script src="js/main.js"></script>
-		
-	
-  <script>
-    (function() {
-      if (localStorage.getItem('darkMode') === 'on') {
-        document.body.classList.add('dark-mode');
-        document.getElementById('dark-mode-toggle').textContent = '☀️';
-      }
-      document.getElementById('dark-mode-toggle').addEventListener('click', function() {
-        var isDark = document.body.classList.toggle('dark-mode');
-        this.textContent = isDark ? '☀️' : '🌙';
-        localStorage.setItem('darkMode', isDark ? 'on' : 'off');
-      });
-    })();
-  </script>
-
+<script>
+/* Fetch the two main fonts early. Skipped when the file is opened from a folder, where browsers block it */
+if(location.protocol!=="file:")["gabarito","hanken-grotesk"].forEach(function(f){var l=document.createElement("link");l.rel="preload";l.as="font";l.type="font/woff2";l.crossOrigin="";l.href="assets/fonts/"+f+"-latin-wght-normal.woff2";document.head.append(l)})
+</script>
+<link rel="preload" as="image" type="image/webp" href="assets/img/hero-896.webp" imagesrcset="assets/img/hero-600.webp 600w, assets/img/hero-896.webp 896w" imagesizes="(max-width: 760px) 100vw, 52vw" fetchpriority="high">
+<link rel="stylesheet" href="assets/css/site.css">
+<script src="assets/js/i18n.js" defer onerror="document.documentElement.classList.remove('js')"></script>
+<script src="assets/js/site.js" defer onerror="document.documentElement.classList.remove('js')"></script>
+</head>
+<body>
+<a class="skip" href="#main" data-t="skip">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Paccy, home" data-t-aria-label="home"><svg viewBox="-24 -8 830 828" fill="none" stroke-width="62" aria-hidden="true"><path stroke="#ff8a5c" d="M11 403A369 369 0 0 1 686 197M627 400a67 67 0 0 0 114 47"/><path stroke="#2bd9c6" d="M11 403a369 369 0 0 0 116 269M253 750a369 369 0 0 0 436-146"/><path stroke="var(--brand)" d="M158 780V355a194 194 0 0 1 194-194 143.5 143.5 0 0 1 0 287H188M253 609a242 242 0 0 0 293-43M627 400a67 67 0 0 1 114-47"/></svg><b>Paccy</b></a>
+    <nav class="nav" id="nav" aria-label="Main" data-t-aria-label="nav.label">
+      <a href="#about" style="--i:0" data-t="nav.about">About</a>
+      <a href="#expertise" style="--i:1" data-t="nav.expertise">Expertise</a>
+      <a href="#projects" style="--i:2" data-t="nav.projects">Projects</a>
+      <a href="#recognition" style="--i:3" data-t="nav.recognition">Recognition</a>
+      <a href="#certificates" style="--i:4" data-t="nav.certificates">Certificates</a>
+      <a href="#contact" style="--i:5" data-t="nav.contact">Contact</a>
+    </nav>
+    <div class="langs" role="group" aria-label="Language" data-t-aria-label="lang.label">
+      <button type="button" data-lang="en" lang="en" aria-label="EN, English" aria-pressed="true">EN</button>
+      <button type="button" data-lang="fr" lang="fr" aria-label="FR, Français" aria-pressed="false">FR</button>
+      <button type="button" data-lang="tr" lang="tr" aria-label="TR, Türkçe" aria-pressed="false">TR</button>
+    </div>
+    <button type="button" class="icon theme" aria-label="Dark mode" data-t-aria-label="theme" aria-pressed="false">
+      <svg class="moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 14.3A8.7 8.7 0 0 1 9.7 3.5a8.7 8.7 0 1 0 10.8 10.8z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+    <button type="button" class="icon burger" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+  </div>
+</header>
+<main id="main">
+
+<section class="hero" id="home">
+  <div class="hero-text wrap">
+    <p class="hello" data-t="hero.hello">Hello, world!</p>
+    <h1><span><b>Pacifique</b></span> <span><b>Nsabumukiza</b></span></h1>
+    <p class="intro" data-t="hero.p">I am developing the next generation of technology in hardware, software and computer vision.</p>
+    <div class="hero-cta">
+      <a class="btn" href="#contact" data-t="hero.hire">Hire me</a>
+      <a class="link" href="images/Pacifique_FUTURISTIC%20CV.pdf" target="_blank" rel="noopener" data-t="hero.cv">Download my CV</a>
+    </div>
+  </div>
+  <div class="edge" aria-hidden="true"></div>
+  <div class="panel" data-slides>
+    <div class="slide on"><img src="assets/img/hero-896.webp" srcset="assets/img/hero-600.webp 600w, assets/img/hero-896.webp 896w" sizes="(max-width: 760px) 100vw, 52vw" width="896" height="1053" fetchpriority="high" alt="Pacifique in a navy suit, hands folded" data-t-alt="hero.alt"><div class="lock scan" aria-hidden="true"><b></b></div></div>
+    <div class="slide brand"><div><svg class="draw" viewBox="-24 -8 830 828" fill="none" stroke-width="62" aria-hidden="true"><g class="arcs"><path pathLength="1" stroke="#ff8a5c" d="M11 403A369 369 0 0 1 686 197"/><path pathLength="1" stroke="#2bd9c6" d="M11 403a369 369 0 0 0 116 269M253 750a369 369 0 0 0 436-146"/></g><path pathLength="1" stroke="var(--brand)" d="M158 780V355a194 194 0 0 1 194-194 143.5 143.5 0 0 1 0 287H188"/><path pathLength="1" stroke="var(--brand)" d="M253 609a242 242 0 0 0 293-43"/><path pathLength="1" stroke="var(--brand)" d="M627 400a67 67 0 0 1 114-47"/><path pathLength="1" stroke="#ff8a5c" d="M627 400a67 67 0 0 0 114 47"/></svg><p>Paccy Developer</p></div></div>
+    <div class="wipe" aria-hidden="true"></div>
+    <div class="dots">
+      <button type="button" aria-pressed="true" aria-label="Portrait" data-t-aria-label="slide.portrait"></button>
+      <button type="button" aria-pressed="false" aria-label="Logo" data-t-aria-label="slide.logo"></button>
+      <button type="button" class="hold" aria-label="Pause the pictures" data-t-aria-label="slide.pause" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="ps" d="M6 4h4v16H6zM14 4h4v16h-4z"/><path class="pl" d="M7 4l13 8-13 8z"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="wrap about">
+    <h2 class="sr" data-t="about.h">About me</h2>
+    <p class="say" data-t="about.say" data-fill>Beyond the code, I am a builder. I turn abstract ideas into working software and hardware, and I am driven by the challenge of making technology work better for everyone.</p>
+    <div class="photo"><figure data-in><img data-drift src="assets/img/studio-640.webp" srcset="assets/img/studio-440.webp 440w, assets/img/studio-640.webp 640w" sizes="(max-width: 760px) 90vw, 40vw" width="640" height="800" loading="lazy" decoding="async" alt="Portrait of Pacifique in a navy suit" data-t-alt="about.alt"></figure><svg class="ring" data-spin viewBox="0 0 118 118" aria-hidden="true"><circle class="a" cx="59" cy="59" r="54" pathLength="360" stroke-dasharray="146 400" transform="rotate(180 59 59)"/><circle class="b" cx="59" cy="59" r="54" pathLength="360" stroke-dasharray="147 400" transform="rotate(33 59 59)"/></svg></div>
+    <div class="facts">
+      <dl data-in>
+        <dt data-t="facts.uni">University</dt><dd>Kırıkkale Üniversitesi</dd>
+        <dt data-t="facts.major">Degree</dt><dd data-t="facts.major.v">Computer Engineering</dd>
+        <dt data-t="facts.base">Based in</dt><dd data-t="facts.base.v">Ankara, Türkiye</dd>
+        <dt data-t="facts.lang">Languages</dt><dd data-t="facts.lang.v">English, French, Turkish, Kirundi, Kinyarwanda, Swahili</dd>
+        <dt data-t="facts.res">Research</dt><dd data-t="facts.res.v">Computer vision, specifically object detection and visual language models</dd>
+      </dl>
+      <div class="nums" data-in>
+        <p><strong data-count="20">20</strong><span data-t="nums.projects">projects completed</span></p>
+        <p><strong data-count="15">15</strong><span data-t="nums.clients">happy clients</span></p>
+        <p><strong data-count="3">3</strong><span data-t="nums.years">years of experience</span></p>
+        <p><strong data-count="6">6</strong><span data-t="nums.langs">languages spoken</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="expertise">
+  <div class="wrap">
+    <div class="exp">
+      <div class="exp-head">
+        <h2 data-t="exp.h" data-lines>From circuit board to browser</h2>
+        <p class="lede" data-t="exp.p" data-in>I am working towards embedded software and AI engineering, and I use web and design skills to put that work in people’s hands.</p>
+      </div>
+      <div>
+        <details name="expertise" data-in open><summary><span data-t="exp.embedded">Embedded systems</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg></summary><p data-t="exp.embedded.p">I connect hardware and software, programming ESP32, Arduino and Raspberry Pi in C++ to build autonomous robots and custom automation, from the first PCB drawing to the installed system.</p></details>
+        <details name="expertise" data-in><summary><span data-t="exp.hardware">Hardware engineering</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg></summary><p data-t="exp.hardware.p">I turn concepts into PCB designs in KiCad. Careful electronic analysis and clean schematics come first, then prototypes, then boards that are ready to produce.</p></details>
+        <details name="expertise" data-in><summary><span data-t="exp.ai">AI and machine learning</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg></summary><p data-t="exp.ai.p">I build systems that see and predict, using OpenCV for computer vision and NumPy, Pandas and scikit-learn for analysis, and I train deep learning models for automated systems.</p></details>
+        <details name="expertise" data-in><summary><span data-t="exp.web">Web and app development</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg></summary><p data-t="exp.web.p">I build complete web applications: React, HTML, CSS and JavaScript on the front, C#, ASP.NET and Python behind it.</p></details>
+        <details name="expertise" data-in><summary><span data-t="exp.auto">Automation</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg></summary><p data-t="exp.auto.p">I use n8n to run event-driven workflows that join separate APIs and web services into one dependable process.</p></details>
+        <details name="expertise" data-in><summary><span data-t="exp.data">Data and libraries</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg></summary><p data-t="exp.data.p">I work with data in Python every day: NumPy, Pandas and scikit-learn for analysis, OpenCV for images, TensorFlow for deep learning.</p></details>
+        <details name="expertise" data-in><summary><span data-t="exp.design">Graphic and interface design</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg></summary><p data-t="exp.design.p">I design brands and digital assets in Photoshop, Lightroom and Canva, and interfaces in Figma that carry straight into my web projects.</p></details>
+        <details name="expertise" data-in><summary><span data-t="exp.community">Community and leadership</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg></summary><p data-t="exp.community.p">I represent the MOIC Club at Kırıkkale University, organising community service and team projects that bring different perspectives together on campus.</p></details>
+      </div>
+    </div>
+    <div class="skills-head" id="skills">
+      <h2 data-t="skills.h" data-lines>My skills</h2>
+      <p class="lede" data-t="skills.p" data-in>Always with a passion for learning, improving and innovating.</p>
+    </div>
+    <ul class="skills">
+      <li data-in data-dial="75" style="--v:75;--d:0.0s"><div class="dial"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52"/><circle class="lv" cx="60" cy="60" r="52" pathLength="100"/><circle class="tip" cx="60" cy="8" r="7"/></svg><strong><span>75</span><small>%</small></strong></div><div><h3><img class="ic" src="assets/icons/html.svg" width="24" height="24" alt="" loading="lazy" decoding="async"><span>HTML</span></h3></div></li>
+      <li data-in data-dial="70" style="--v:70;--d:0.1s"><div class="dial"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52"/><circle class="lv" cx="60" cy="60" r="52" pathLength="100"/><circle class="tip" cx="60" cy="8" r="7"/></svg><strong><span>70</span><small>%</small></strong></div><div><h3><img class="ic" src="assets/icons/css.svg" width="24" height="24" alt="" loading="lazy" decoding="async"><span>CSS</span></h3></div></li>
+      <li data-in data-dial="70" style="--v:70;--d:0.2s"><div class="dial"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52"/><circle class="lv" cx="60" cy="60" r="52" pathLength="100"/><circle class="tip" cx="60" cy="8" r="7"/></svg><strong><span>70</span><small>%</small></strong></div><div><h3><img class="ic" src="assets/icons/python.svg" width="24" height="24" alt="" loading="lazy" decoding="async"><span>Python</span></h3></div></li>
+      <li data-in data-dial="65" style="--v:65;--d:0.0s"><div class="dial"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52"/><circle class="lv" cx="60" cy="60" r="52" pathLength="100"/><circle class="tip" cx="60" cy="8" r="7"/></svg><strong><span>65</span><small>%</small></strong></div><div><h3><img class="ic" src="assets/icons/csharp.svg" width="24" height="24" alt="" loading="lazy" decoding="async"><span>C#</span></h3></div></li>
+      <li data-in data-dial="60" style="--v:60;--d:0.1s"><div class="dial"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52"/><circle class="lv" cx="60" cy="60" r="52" pathLength="100"/><circle class="tip" cx="60" cy="8" r="7"/></svg><strong><span>60</span><small>%</small></strong></div><div><h3><img class="ic" src="assets/icons/mysql.svg" width="24" height="24" alt="" loading="lazy" decoding="async"><img class="ic" src="assets/icons/sqlite.svg" width="24" height="24" alt="" loading="lazy" decoding="async"><span>MySQL, SQLite</span></h3></div></li>
+      <li data-in data-dial="50" style="--v:50;--d:0.2s"><div class="dial"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52"/><circle class="lv" cx="60" cy="60" r="52" pathLength="100"/><circle class="tip" cx="60" cy="8" r="7"/></svg><strong><span>50</span><small>%</small></strong></div><div><h3><img class="ic" src="assets/icons/kicad.svg" width="24" height="24" alt="" loading="lazy" decoding="async"><span>KiCad</span></h3></div></li>
+      <li data-in data-dial="73" style="--v:73;--d:0.0s"><div class="dial"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52"/><circle class="lv" cx="60" cy="60" r="52" pathLength="100"/><circle class="tip" cx="60" cy="8" r="7"/></svg><strong><span>73</span><small>%</small></strong></div><div><h3><img class="ic" src="assets/icons/wordpress.svg" width="24" height="24" alt="" loading="lazy" decoding="async"><span>WordPress</span></h3></div></li>
+      <li data-in data-dial="40" style="--v:40;--d:0.1s"><div class="dial"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52"/><circle class="lv" cx="60" cy="60" r="52" pathLength="100"/><circle class="tip" cx="60" cy="8" r="7"/></svg><strong><span>40</span><small>%</small></strong></div><div><h3><img class="ic" src="assets/icons/n8n.svg" width="24" height="24" alt="" loading="lazy" decoding="async"><span>n8n</span></h3></div></li>
+      <li data-in data-dial="35" style="--v:35;--d:0.2s"><div class="dial"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52"/><circle class="lv" cx="60" cy="60" r="52" pathLength="100"/><circle class="tip" cx="60" cy="8" r="7"/></svg><strong><span>35</span><small>%</small></strong></div><div><h3><img class="ic" src="assets/icons/js.svg" width="24" height="24" alt="" loading="lazy" decoding="async"><span>JavaScript</span></h3></div></li>
+    </ul>
+    <div class="tools locks" data-locks="li">
+      <div data-in style="--d:0.00s"><h3 data-t="tools.hw">Hardware</h3><ul><li><img class="ic" src="assets/icons/esp32.svg" width="24" height="24" alt="" loading="lazy" decoding="async">ESP32</li><li><img class="ic" src="assets/icons/arduino.svg" width="24" height="24" alt="" loading="lazy" decoding="async">Arduino</li><li><img class="ic" src="assets/icons/pi.svg" width="24" height="24" alt="" loading="lazy" decoding="async">Raspberry Pi</li><li><img class="ic" src="assets/icons/nvidia.svg" width="24" height="24" alt="" loading="lazy" decoding="async">Jetson Orin Nano</li><li><img class="ic" src="assets/icons/cpp.svg" width="24" height="24" alt="" loading="lazy" decoding="async">C, C++</li><li><img class="ic" src="assets/icons/kicad.svg" width="24" height="24" alt="" loading="lazy" decoding="async">KiCad</li><li><img class="ic" src="assets/icons/fusion.svg" width="24" height="24" alt="" loading="lazy" decoding="async">Fusion 360</li><li><img class="ic wide" src="assets/icons/ardupilot.webp" width="240" height="38" alt="" loading="lazy" decoding="async">ArduPilot</li></ul></div>
+      <div data-in style="--d:0.08s"><h3 data-t="tools.ai">AI and vision</h3><ul><li><img class="ic" src="assets/icons/yolo.svg" width="24" height="24" alt="" loading="lazy" decoding="async">YOLO</li><li><img class="ic" src="assets/icons/roboflow.svg" width="24" height="24" alt="" loading="lazy" decoding="async">Roboflow</li><li><img class="ic" src="assets/icons/opencv.svg" width="24" height="24" alt="" loading="lazy" decoding="async">OpenCV</li><li><img class="ic" src="assets/icons/pytorch.svg" width="24" height="24" alt="" loading="lazy" decoding="async">PyTorch</li><li><img class="ic" src="assets/icons/sklearn.svg" width="24" height="24" alt="" loading="lazy" decoding="async">scikit-learn</li><li><img class="ic" src="assets/icons/numpy.svg" width="24" height="24" alt="" loading="lazy" decoding="async">NumPy</li><li><img class="ic" src="assets/icons/pandas.svg" width="24" height="24" alt="" loading="lazy" decoding="async">Pandas</li></ul></div>
+      <div data-in style="--d:0.16s"><h3 data-t="tools.web">Web and software</h3><ul><li><img class="ic" src="assets/icons/python.svg" width="24" height="24" alt="" loading="lazy" decoding="async">Python</li><li><img class="ic" src="assets/icons/csharp.svg" width="24" height="24" alt="" loading="lazy" decoding="async">C#</li><li><img class="ic" src="assets/icons/js.svg" width="24" height="24" alt="" loading="lazy" decoding="async">JavaScript</li><li><img class="ic" src="assets/icons/ts.svg" width="24" height="24" alt="" loading="lazy" decoding="async">TypeScript</li><li><img class="ic" src="assets/icons/react.svg" width="24" height="24" alt="" loading="lazy" decoding="async">React</li><li><img class="ic" src="assets/icons/next.svg" width="24" height="24" alt="" loading="lazy" decoding="async">Next.js</li><li><img class="ic" src="assets/icons/dotnet.svg" width="24" height="24" alt="" loading="lazy" decoding="async">ASP.NET Core</li><li><img class="ic" src="assets/icons/mysql.svg" width="24" height="24" alt="" loading="lazy" decoding="async">MySQL</li></ul></div>
+      <div data-in style="--d:0.24s"><h3 data-t="tools.design">Design and workflow</h3><ul><li><img class="ic" src="assets/icons/figma.svg" width="24" height="24" alt="" loading="lazy" decoding="async">Figma</li><li><img class="ic" src="assets/icons/photoshop.svg" width="24" height="24" alt="" loading="lazy" decoding="async">Photoshop</li><li><img class="ic" src="assets/icons/blender.svg" width="24" height="24" alt="" loading="lazy" decoding="async">Blender</li><li><img class="ic" src="assets/icons/wordpress.svg" width="24" height="24" alt="" loading="lazy" decoding="async">WordPress</li><li><img class="ic" src="assets/icons/n8n.svg" width="24" height="24" alt="" loading="lazy" decoding="async">n8n</li><li><img class="ic" src="assets/icons/git.svg" width="24" height="24" alt="" loading="lazy" decoding="async">Git</li><li><img class="ic" src="assets/icons/github.svg" width="24" height="24" alt="" loading="lazy" decoding="async">GitHub</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="projects">
+  <div class="wrap">
+    <h2 data-t="work.h" data-lines>Things I have built</h2>
+    <p class="lede" data-t="work.p" data-in style="margin-top:18px">Choose a project to see how it works, what it is made of and where it got to.</p>
+    <ul class="projs">
+      <li class="proj" data-project="seragozcu"><div class="pic"><figure data-in><img src="assets/img/work/seragozcu.webp" width="1200" height="675" loading="lazy" decoding="async" alt=""></figure></div>
+        <div class="cap"><div><h3><button type="button" data-open aria-haspopup="dialog"><span>SeraGözcü</span></button></h3><p class="tag" data-t="p.seragozcu.tag">6th in Türkiye, TÜBİTAK 2242</p><p data-t="p.seragozcu">A camera on a rail that finds ripe strawberries in the greenhouse, in real time.</p></div><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg></div><div class="info"><p data-t="p.seragozcu.1">A camera travels along a rail above the rows and sorts every strawberry as ready, half ripe or unripe while it moves. The farmer gets a ripeness map of the greenhouse, a harvest forecast and a picking route, in a web console and a mobile app.</p><p data-t="p.seragozcu.2">We published the dataset on Kaggle, with 566 images and 1,734 labelled fruits, and compared 12 YOLO models on it before choosing the one that runs on the robot.</p><dl><div><dt data-t="p.seragozcu.f1">When</dt><dd data-t="p.seragozcu.v1">January to July 2026</dd></div><div><dt data-t="p.seragozcu.f2">Result</dt><dd data-t="p.seragozcu.v2">Finalist, 6th in Türkiye in Food and Agriculture</dd></div><div><dt data-t="p.seragozcu.f3">Dataset</dt><dd data-t="p.seragozcu.v3">566 images, 1,734 labels, open on Kaggle</dd></div></dl><ul class="chips"><li><img class="ic" src="assets/icons/yolo.svg" width="24" height="24" alt="" loading="lazy" decoding="async">YOLO</li><li><img class="ic" src="assets/icons/python.svg" width="24" height="24" alt="" loading="lazy" decoding="async">Python</li><li><img class="ic" src="assets/icons/nvidia.svg" width="24" height="24" alt="" loading="lazy" decoding="async">Jetson Orin Nano</li><li>Intel RealSense</li></ul></div></li>
+      <li class="proj" data-project="kumarolcer"><div class="pic"><figure data-in><img src="assets/img/work/kumarolcer.webp" width="1200" height="675" loading="lazy" decoding="async" alt=""></figure></div>
+        <div class="cap"><div><h3><button type="button" data-open aria-haspopup="dialog"><span>KUMARÖLÇER</span></button></h3><p class="tag" data-t="p.kumarolcer.tag">8th of 32 finalists, TEKNOFEST 2026</p><p data-t="p.kumarolcer">It finds the gambling tricks hidden in mobile games and scores the risk.</p></div><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg></div><div class="info"><p data-t="p.kumarolcer.1">Loot boxes, chance wheels and paid random rewards bring gambling into games that children play. KUMARÖLÇER reads the screen of a game with text recognition and signal analysis, finds those mechanics and gives the game one clear risk score.</p><p data-t="p.kumarolcer.2">The idea in one line: measure the game, not the child.</p><dl><div><dt data-t="p.kumarolcer.f1">When</dt><dd data-t="p.kumarolcer.v1">June to October 2026</dd></div><div><dt data-t="p.kumarolcer.f2">Result</dt><dd data-t="p.kumarolcer.v2">8th of 32 finalist teams, TEKNOFEST 2026, Şanlıurfa</dd></div></dl><ul class="chips"><li><img class="ic" src="assets/icons/python.svg" width="24" height="24" alt="" loading="lazy" decoding="async">Python</li><li><img class="ic" src="assets/icons/opencv.svg" width="24" height="24" alt="" loading="lazy" decoding="async">OpenCV</li><li>OCR</li><li>Signal analysis</li></ul></div></li>
+      <li class="proj" data-project="dentalvision"><div class="pic"><figure data-in><img src="assets/img/work/dentalvision.svg" width="1200" height="675" loading="lazy" decoding="async" alt=""></figure></div>
+        <div class="cap"><div><h3><button type="button" data-open aria-haspopup="dialog"><span>DentalVision</span></button></h3><p class="tag" data-t="p.dentalvision.tag">Research internship, Kırıkkale University</p><p data-t="p.dentalvision">A web app that finds nine dental conditions in a panoramic X-ray.</p></div><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg></div><div class="info"><p data-t="p.dentalvision.1">You upload a panoramic X-ray, choose a model and see every finding marked on the image, from decay and fillings to implants and missing teeth. A table and a chart show how sure the model is about each one.</p><p data-t="p.dentalvision.2">Behind it are lightweight YOLO models that I trained during my research internship. X-rays are private, so the app runs on the clinic’s own computer and each user has a separate account. It is a research prototype, not a medical device.</p><dl><div><dt data-t="p.dentalvision.f1">When</dt><dd data-t="p.dentalvision.v1">July to August 2026</dd></div><div><dt data-t="p.dentalvision.f2">Where</dt><dd data-t="p.dentalvision.v2">Kırıkkale University</dd></div><div><dt data-t="p.dentalvision.f3">Data</dt><dd data-t="p.dentalvision.v3">OralXrays-9, a public dataset of 12,688 X-rays</dd></div></dl><ul class="chips"><li><img class="ic" src="assets/icons/yolo.svg" width="24" height="24" alt="" loading="lazy" decoding="async">YOLO</li><li><img class="ic" src="assets/icons/python.svg" width="24" height="24" alt="" loading="lazy" decoding="async">Python</li><li><img class="ic" src="assets/icons/fastapi.svg" width="24" height="24" alt="" loading="lazy" decoding="async">FastAPI</li><li><img class="ic" src="assets/icons/opencv.svg" width="24" height="24" alt="" loading="lazy" decoding="async">OpenCV</li><li><img class="ic" src="assets/icons/tailwind.svg" width="24" height="24" alt="" loading="lazy" decoding="async">Tailwind CSS</li><li><img class="ic" src="assets/icons/sqlite.svg" width="24" height="24" alt="" loading="lazy" decoding="async">SQLite</li></ul></div></li>
+      <li class="proj" data-project="gaitid"><div class="pic"><figure data-in><img src="assets/img/work/gaitid.svg" width="1200" height="675" loading="lazy" decoding="async" alt=""></figure></div>
+        <div class="cap"><div><h3><button type="button" data-open aria-haspopup="dialog"><span>Gait ID</span></button></h3><p class="tag" data-t="p.gaitid.tag">Research in progress</p><p data-t="p.gaitid">It recognises a person by the way they walk, from a video.</p></div><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg></div><div class="info"><p data-t="p.gaitid.1">Everyone walks differently. Gait ID takes a video, follows the person, cuts out the silhouette of each step and compares the walk with the people it already knows. Then it says whether it has seen this walk before.</p><p data-t="p.gaitid.2">It is a working prototype that runs in the browser, and part of my research at Kırıkkale University on recognising people from far away and from small images.</p><dl><div><dt data-t="p.gaitid.f1">When</dt><dd data-t="p.gaitid.v1">2026, ongoing</dd></div><div><dt data-t="p.gaitid.f2">Where</dt><dd data-t="p.gaitid.v2">Kırıkkale University</dd></div><div><dt data-t="p.gaitid.f3">Data</dt><dd data-t="p.gaitid.v3">CASIA-B, a public gait dataset</dd></div></dl><ul class="chips"><li><img class="ic" src="assets/icons/python.svg" width="24" height="24" alt="" loading="lazy" decoding="async">Python</li><li><img class="ic" src="assets/icons/pytorch.svg" width="24" height="24" alt="" loading="lazy" decoding="async">PyTorch</li><li><img class="ic" src="assets/icons/yolo.svg" width="24" height="24" alt="" loading="lazy" decoding="async">YOLO</li><li><img class="ic" src="assets/icons/opencv.svg" width="24" height="24" alt="" loading="lazy" decoding="async">OpenCV</li></ul></div></li>
+      <li class="proj" data-project="engelsizrota"><div class="pic"><figure data-in><img src="assets/img/work/engelsizrota.webp" width="1600" height="900" loading="lazy" decoding="async" alt=""></figure></div>
+        <div class="cap"><div><h3><button type="button" data-open aria-haspopup="dialog"><span>EngelsizRota</span></button></h3><p class="tag" data-t="p.engelsizrota.tag">3rd place, Gazi AI Tech 2026</p><p data-t="p.engelsizrota">Walking routes that avoid steps and obstacles, for people with reduced mobility.</p></div><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg></div><div class="info"><p data-t="p.engelsizrota.1">The camera looks at the pavement and finds stairs, kerbs and other obstacles. The obstacles go on a map, and the route is worked out again to go around them, with spoken warnings on the way.</p><p data-t="p.engelsizrota.2">The team took third place at Gazi AI Tech 2026, where 100 finalists were chosen from 1,035 applications. I contributed to the project and built the demo you can open here.</p><dl><div><dt data-t="p.engelsizrota.f1">When</dt><dd data-t="p.engelsizrota.v1">2026</dd></div><div><dt data-t="p.engelsizrota.f2">Result</dt><dd data-t="p.engelsizrota.v2">3rd place, Gazi AI Tech 2026</dd></div><div><dt data-t="p.engelsizrota.f3">Runs on</dt><dd data-t="p.engelsizrota.v3">Phone, tablet and computer, in the browser</dd></div></dl><ul class="chips"><li><img class="ic" src="assets/icons/yolo.svg" width="24" height="24" alt="" loading="lazy" decoding="async">YOLO</li><li><img class="ic" src="assets/icons/js.svg" width="24" height="24" alt="" loading="lazy" decoding="async">JavaScript</li><li><img class="ic" src="assets/icons/leaflet.svg" width="24" height="24" alt="" loading="lazy" decoding="async">Leaflet</li><li><img class="ic" src="assets/icons/html.svg" width="24" height="24" alt="" loading="lazy" decoding="async">HTML</li></ul><p class="go-to"><a class="btn" href="https://pacifique24-nsab.github.io/engelsizrota/" target="_blank" rel="noopener" data-t="link.demo">Open the live demo</a><a class="link" href="https://github.com/Pacifique24-nsab/engelsizrota" target="_blank" rel="noopener" data-t="link.code">See the code on GitHub</a></p></div></li>
+      <li class="proj" data-project="automator"><div class="pic"><figure data-in><img src="assets/img/work/automator.webp" width="1200" height="675" loading="lazy" decoding="async" alt=""></figure></div>
+        <div class="cap"><div><h3><button type="button" data-open aria-haspopup="dialog"><span>20A Industrial Automator</span></button></h3><p class="tag" data-t="p.automator.tag">Four-layer board</p><p data-t="p.automator">An ESP32 board that switches heavy loads, up to 20 A, over Wi-Fi and Bluetooth.</p></div><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg></div><div class="info"><p data-t="p.automator.1">I designed this board from schematic to layout in KiCad. A 20 A relay switches the heavy load, while the ESP32 beside it takes commands over Wi-Fi and Bluetooth.</p><p data-t="p.automator.2">Mains voltage and radio on one small board need care: wide spacing between the high and low voltage sides, a clear zone around the antenna, and buttons and a serial header so it can be programmed and repaired.</p><dl><div><dt data-t="p.automator.f1">When</dt><dd data-t="p.automator.v1">January to February 2026</dd></div><div><dt data-t="p.automator.f2">Board</dt><dd data-t="p.automator.v2">4 layers, designed in KiCad</dd></div><div><dt data-t="p.automator.f3">Relay</dt><dd data-t="p.automator.v3">RAYEX-L90AS, 20 A</dd></div></dl><ul class="chips"><li><img class="ic" src="assets/icons/esp32.svg" width="24" height="24" alt="" loading="lazy" decoding="async">ESP32</li><li><img class="ic" src="assets/icons/kicad.svg" width="24" height="24" alt="" loading="lazy" decoding="async">KiCad</li><li><img class="ic" src="assets/icons/cpp.svg" width="24" height="24" alt="" loading="lazy" decoding="async">C++</li></ul></div></li>
+      <li class="proj" data-project="edysystem"><div class="pic"><figure data-in><img src="assets/img/work/edysystem.webp" width="1200" height="675" loading="lazy" decoding="async" alt=""></figure></div>
+        <div class="cap"><div><h3><button type="button" data-open aria-haspopup="dialog"><span>EDYsystem</span></button></h3><p class="tag" data-t="p.edysystem.tag">Founder</p><p data-t="p.edysystem">A school management platform with an AI companion for teachers and students.</p></div><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg></div><div class="info"><p data-t="p.edysystem.1">EDYsystem brings a school into one place: students, teachers, classes, attendance and finances, seen from a central dashboard. An AI companion answers questions using the school’s own information.</p><p data-t="p.edysystem.2">I founded the project. The interface runs on Next.js, with Node.js, PostgreSQL and MongoDB behind it.</p><dl><div><dt data-t="p.edysystem.f1">When</dt><dd data-t="p.edysystem.v1">December 2025 to February 2026</dd></div><div><dt data-t="p.edysystem.f2">Role</dt><dd data-t="p.edysystem.v2">Founder</dd></div><div><dt data-t="p.edysystem.f3">AI</dt><dd data-t="p.edysystem.v3">Anthropic models with a vector database</dd></div></dl><ul class="chips"><li><img class="ic" src="assets/icons/next.svg" width="24" height="24" alt="" loading="lazy" decoding="async">Next.js</li><li><img class="ic" src="assets/icons/tailwind.svg" width="24" height="24" alt="" loading="lazy" decoding="async">Tailwind CSS</li><li><img class="ic" src="assets/icons/node.svg" width="24" height="24" alt="" loading="lazy" decoding="async">Node.js</li><li><img class="ic" src="assets/icons/postgres.svg" width="24" height="24" alt="" loading="lazy" decoding="async">PostgreSQL</li><li><img class="ic" src="assets/icons/mongo.svg" width="24" height="24" alt="" loading="lazy" decoding="async">MongoDB</li></ul></div></li>
+      <li class="proj" data-project="plastic"><div class="pic"><figure data-in><img src="assets/img/work/plastic.webp" width="1200" height="675" loading="lazy" decoding="async" alt=""></figure></div>
+        <div class="cap"><div><h3><button type="button" data-open aria-haspopup="dialog"><span data-t="p.plastic.h">Marine plastic detection</span></button></h3><p class="tag" data-t="p.plastic.tag">99.5% mAP50</p><p data-t="p.plastic">A detector that finds plastic waste under water.</p></div><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg></div><div class="info"><p data-t="p.plastic.1">I trained a YOLO26s model on about 3,300 underwater pictures to find plastic waste. On its own dataset it reached 100% precision, 99.7% recall and 99.5% mAP50.</p><p data-t="p.plastic.2">Those pictures are clear. The next step is harder and closer to real life: cloudy water, and telling one kind of plastic from another.</p><dl><div><dt data-t="p.plastic.f1">Model</dt><dd data-t="p.plastic.v1">YOLO26s</dd></div><div><dt data-t="p.plastic.f2">Data</dt><dd data-t="p.plastic.v2">About 3,300 images, 3 classes</dd></div><div><dt data-t="p.plastic.f3">Next</dt><dd data-t="p.plastic.v3">Cloudy water and plastic types</dd></div></dl><ul class="chips"><li><img class="ic" src="assets/icons/yolo.svg" width="24" height="24" alt="" loading="lazy" decoding="async">YOLO</li><li><img class="ic" src="assets/icons/python.svg" width="24" height="24" alt="" loading="lazy" decoding="async">Python</li><li><img class="ic" src="assets/icons/opencv.svg" width="24" height="24" alt="" loading="lazy" decoding="async">OpenCV</li></ul></div></li>
+      <li class="proj" data-project="story"><div class="pic"><figure data-in><img src="assets/img/story.webp" width="1000" height="654" loading="lazy" decoding="async" alt=""></figure></div>
+        <div class="cap"><div><h3><button type="button" data-open aria-haspopup="dialog"><span>The Coast at a Crossroads</span></button></h3><p class="tag" data-t="p.story.tag">National Geographic externship</p><p data-t="p.story">A published story on pollution along the Turkish Black Sea coast.</p></div><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg></div><div class="info"><p data-t="p.story.1">During my National Geographic Society externship I studied plastic and industrial pollution in Samsun, Trabzon and Ordu, and published the findings as an interactive story.</p><p data-t="p.story.2">It ends with a proposal: drones and a YOLOv8 model that watch the coast and spot waste early.</p><dl><div><dt data-t="p.story.f1">When</dt><dd data-t="p.story.v1">September to November 2025</dd></div><div><dt data-t="p.story.f2">Where</dt><dd data-t="p.story.v2">Samsun, Trabzon and Ordu</dd></div><div><dt data-t="p.story.f3">With</dt><dd data-t="p.story.v3">National Geographic Society and The Nature Conservancy</dd></div></dl><ul class="chips"><li>ArcGIS StoryMaps</li><li><img class="ic" src="assets/icons/yolo.svg" width="24" height="24" alt="" loading="lazy" decoding="async">YOLO</li></ul><p class="go-to"><a class="btn" href="https://storymaps.arcgis.com/stories/71c15c705b0a462399f02cf5fa6f46d7" target="_blank" rel="noopener" data-t="link.story">Read the story</a></p></div></li>
+    </ul>
+    <h3 class="more-h" data-t="work.more" data-in>More projects</h3>
+    <ul class="work locks" data-locks="li[data-project]">
+      <li data-in data-project="paccyai"><h3><button type="button" data-open aria-haspopup="dialog"><span data-t="p.paccyai.h">Paccy AI assistant</span></button></h3><p data-t="p.paccyai">A personal assistant that searches the web, remembers the conversation and answers on Telegram.</p><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg><div class="info"><p data-t="p.paccyai.1">You write to a Telegram bot. An n8n workflow passes the message to a LLaMA model, which can search the web through SerpAPI and keeps the thread of the conversation, then the answer comes back to the chat.</p><dl><div><dt data-t="p.paccyai.f1">Built with</dt><dd data-t="p.paccyai.v1">n8n, LLaMA, SerpAPI</dd></div></dl><ul class="chips"><li><img class="ic" src="assets/icons/n8n.svg" width="24" height="24" alt="" loading="lazy" decoding="async">n8n</li><li>LLaMA</li><li>SerpAPI</li><li><img class="ic" src="assets/icons/telegram.svg" width="24" height="24" alt="" loading="lazy" decoding="async">Telegram</li></ul></div></li>
+      <li data-in data-project="crypgo"><h3><button type="button" data-open aria-haspopup="dialog"><span>Crypgo</span></button></h3><p data-t="p.crypgo">A crypto dashboard with live market data, tuned to load 40% faster.</p><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg><div class="info"><p data-t="p.crypgo.1">Live market prices and charts on one screen. After the first version I worked on speed, and the dashboard now loads 40% faster.</p><dl><div><dt data-t="p.crypgo.f1">Built with</dt><dd data-t="p.crypgo.v1">Next.js, TypeScript, Tailwind CSS</dd></div></dl><ul class="chips"><li><img class="ic" src="assets/icons/next.svg" width="24" height="24" alt="" loading="lazy" decoding="async">Next.js</li><li><img class="ic" src="assets/icons/ts.svg" width="24" height="24" alt="" loading="lazy" decoding="async">TypeScript</li><li><img class="ic" src="assets/icons/tailwind.svg" width="24" height="24" alt="" loading="lazy" decoding="async">Tailwind CSS</li></ul></div></li>
+      <li data-in data-project="educore"><h3><button type="button" data-open aria-haspopup="dialog"><span>EduCore</span></button></h3><p data-t="p.educore">A school management system, currently in development.</p><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg><div class="info"><p data-t="p.educore.1">A school system built on the Microsoft stack, with ASP.NET Core behind it and Blazor on screen. It is still in development.</p><dl><div><dt data-t="p.educore.f1">Built with</dt><dd data-t="p.educore.v1">ASP.NET Core, Blazor, MySQL</dd></div></dl><ul class="chips"><li><img class="ic" src="assets/icons/dotnet.svg" width="24" height="24" alt="" loading="lazy" decoding="async">ASP.NET Core</li><li><img class="ic" src="assets/icons/dotnet.svg" width="24" height="24" alt="" loading="lazy" decoding="async">Blazor</li><li><img class="ic" src="assets/icons/mysql.svg" width="24" height="24" alt="" loading="lazy" decoding="async">MySQL</li></ul></div></li>
+      <li data-in data-project="numeric"><h3><button type="button" data-open aria-haspopup="dialog"><span data-t="p.numeric.h">Numerical analysis library</span></button></h3><p data-t="p.numeric">Root-finding and linear-system solvers that report their own error.</p><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg><div class="info"><p data-t="p.numeric.1">Written with a teammate at Kırıkkale University. The library finds the roots of equations, solves systems of linear equations, and shows how large the error is at each step.</p><dl><div><dt data-t="p.numeric.f1">Where</dt><dd data-t="p.numeric.v1">Kırıkkale University</dd></div></dl><ul class="chips"><li><img class="ic" src="assets/icons/csharp.svg" width="24" height="24" alt="" loading="lazy" decoding="async">C#</li><li><img class="ic" src="assets/icons/python.svg" width="24" height="24" alt="" loading="lazy" decoding="async">Python</li></ul></div></li>
+      <li data-in data-project="queuing"><h3><button type="button" data-open aria-haspopup="dialog"><span data-t="p.queuing.h">Competitive queuing network</span></button></h3><p data-t="p.queuing">A small neural network that puts actions in the right order.</p><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg><div class="info"><p data-t="p.queuing.1">A competitive queuing model written in GNU Octave during the Tujenge Scholars Program. Several actions compete, the strongest one goes first and then steps aside, so the network produces a sequence.</p><dl><div><dt data-t="p.queuing.f1">When</dt><dd data-t="p.queuing.v1">March to May 2023</dd></div><div><dt data-t="p.queuing.f2">Where</dt><dd data-t="p.queuing.v2">Tujenge Scholars Program</dd></div></dl><ul class="chips"><li><img class="ic" src="assets/icons/octave.svg" width="24" height="24" alt="" loading="lazy" decoding="async">GNU Octave</li></ul></div></li>
+      <li data-in data-project="dataviz"><h3><button type="button" data-open aria-haspopup="dialog"><span data-t="p.dataviz.h">Collatz and Benford, in pictures</span></button></h3><p data-t="p.dataviz">Two famous number patterns, explored and drawn with Python.</p><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg><div class="info"><p data-t="p.dataviz.1">The Collatz conjecture says that a simple rule always brings any number back to 1. Benford’s law says that real-life numbers start with 1 far more often than with 9. I wrote the code to test both and plotted what came out.</p><dl><div><dt data-t="p.dataviz.f1">When</dt><dd data-t="p.dataviz.v1">January to March 2023</dd></div></dl><ul class="chips"><li><img class="ic" src="assets/icons/python.svg" width="24" height="24" alt="" loading="lazy" decoding="async">Python</li><li>Matplotlib</li></ul></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="recognition">
+  <div class="wrap">
+    <h2 data-t="prize.h" data-lines>Recognition and prizes</h2>
+    <ol class="prizes">
+      <li data-in><p class="rank"><span data-count="3">3</span><small data-t="z.gazi.o">rd</small></p><div><h3 data-t="z.gazi.h">Gazi AI Tech 2026</h3><p data-t="z.gazi">EngelsizRota, a project I contributed to, finished third. 100 finalists were chosen from 1,035 applications.</p></div><button type="button" class="proof pj" data-show-project="engelsizrota"><img src="assets/img/work/engelsizrota.webp" width="600" height="420" loading="lazy" decoding="async" alt=""><span data-t="show.project">Show the project</span></button></li>
+      <li data-in><p class="rank"><span data-count="6">6</span><small data-t="z.tubitak.o">th</small></p><div><h3 data-t="z.tubitak.h">TÜBİTAK 2242, Food and Agriculture</h3><p data-t="z.tubitak">SeraGözcü reached the national final of the university research project competition and came 6th in Türkiye, July 2026.</p></div><button type="button" class="proof" data-show-cert="tubitak"><img src="assets/img/certs/tubitak-s.webp" srcset="assets/img/certs/tubitak-s.webp 600w, assets/img/certs/tubitak-m.webp 900w" sizes="(max-width: 760px) 45vw, 320px" width="600" height="420" loading="lazy" decoding="async" alt=""><span data-t="show.cert">Show the certificate</span></button></li>
+      <li data-in><p class="rank"><span data-count="8">8</span><small data-t="z.teknofest.o">th</small></p><div><h3 data-t="z.teknofest.h">TEKNOFEST 2026, Şanlıurfa</h3><p data-t="z.teknofest">KUMARÖLÇER finished 8th of 32 finalist teams in the technology against addiction competition.</p></div><button type="button" class="proof" data-show-cert="teknofest2"><img src="assets/img/certs/teknofest2-s.webp" srcset="assets/img/certs/teknofest2-s.webp 600w, assets/img/certs/teknofest2-m.webp 900w" sizes="(max-width: 760px) 45vw, 320px" width="600" height="420" loading="lazy" decoding="async" alt=""><span data-t="show.cert">Show the certificate</span></button></li>
+      <li data-in><p class="rank"><span data-count="1">1</span><small data-t="z.merit.o">st</small></p><div><h3 data-t="z.merit.h">First in my high school</h3><p data-t="z.merit">Top of the whole school at Lycée du Lac Tanganyika, and among the top 10 percent in Burundi, 2021.</p></div><button type="button" class="proof" data-show-cert="merit"><img src="assets/img/certs/merit-s.webp" srcset="assets/img/certs/merit-s.webp 600w, assets/img/certs/merit-m.webp 900w" sizes="(max-width: 760px) 45vw, 320px" width="600" height="420" loading="lazy" decoding="async" alt=""><span data-t="show.cert">Show the certificate</span></button></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section certs" id="certificates">
+  <div class="wrap">
+    <h2 data-t="certs.h" data-lines>Certificates</h2>
+    <p class="lede" data-t="certs.p" data-in style="margin-top:18px">Drag to turn the ring, and choose any certificate to read it in full.</p>
+  </div>
+  <div class="cyl" data-ring>
+    <ul>
+      <li><button type="button" data-full="assets/img/certs/mcp.webp"><img src="assets/img/certs/mcp-s.webp" srcset="assets/img/certs/mcp-s.webp 600w, assets/img/certs/mcp-m.webp 900w" sizes="(min-width: 1420px) 340px, (min-width: 875px) 24vw, 210px" width="600" height="420" loading="lazy" decoding="async" draggable="false" alt="Introduction to Model Context Protocol. Claude Academy, December 2026" data-t-alt="cert.mcp"></button></li>
+      <li><button type="button" data-full="assets/img/certs/teknofest.webp"><img src="assets/img/certs/teknofest-s.webp" srcset="assets/img/certs/teknofest-s.webp 600w, assets/img/certs/teknofest-m.webp 900w" sizes="(min-width: 1420px) 340px, (min-width: 875px) 24vw, 210px" width="600" height="420" loading="lazy" decoding="async" draggable="false" alt="TEKNOFEST 2026 achievement certificate, finalist. TEKNOFEST, 2242 University Students Research Projects" data-t-alt="cert.teknofest"></button></li>
+      <li><button type="button" data-full="assets/img/certs/teknofest2.webp"><img src="assets/img/certs/teknofest2-s.webp" srcset="assets/img/certs/teknofest2-s.webp 600w, assets/img/certs/teknofest2-m.webp 900w" sizes="(min-width: 1420px) 340px, (min-width: 875px) 24vw, 210px" width="600" height="420" loading="lazy" decoding="async" draggable="false" alt="Technology against addiction, finalist. TEKNOFEST Güneydoğu, Şanlıurfa, 2026" data-t-alt="cert.teknofest2"></button></li>
+      <li><button type="button" data-full="assets/img/certs/tubitak.webp"><img src="assets/img/certs/tubitak-s.webp" srcset="assets/img/certs/tubitak-s.webp 600w, assets/img/certs/tubitak-m.webp 900w" sizes="(min-width: 1420px) 340px, (min-width: 875px) 24vw, 210px" width="600" height="420" loading="lazy" decoding="async" draggable="false" alt="2242 final, Food and Agriculture. TÜBİTAK, July 2026" data-t-alt="cert.tubitak"></button></li>
+      <li><button type="button" data-full="assets/img/certs/tnc.webp"><img src="assets/img/certs/tnc-s.webp" srcset="assets/img/certs/tnc-s.webp 600w, assets/img/certs/tnc-m.webp 900w" sizes="(min-width: 1420px) 340px, (min-width: 875px) 24vw, 210px" width="600" height="420" loading="lazy" decoding="async" draggable="false" alt="IT Professional Development Program. Arch of Sigma and TNC Group, Excel, AutoCAD, Python and Blender" data-t-alt="cert.tnc"></button></li>
+      <li><button type="button" data-full="assets/img/certs/akut.webp"><img src="assets/img/certs/akut-s.webp" srcset="assets/img/certs/akut-s.webp 600w, assets/img/certs/akut-m.webp 900w" sizes="(min-width: 1420px) 340px, (min-width: 875px) 24vw, 210px" width="600" height="420" loading="lazy" decoding="async" draggable="false" alt="Earthquake Awareness Seminar. AKUT Search and Rescue Association and TNC Group" data-t-alt="cert.akut"></button></li>
+      <li><button type="button" data-full="assets/img/certs/sql.webp"><img src="assets/img/certs/sql-s.webp" srcset="assets/img/certs/sql-s.webp 600w, assets/img/certs/sql-m.webp 900w" sizes="(min-width: 1420px) 340px, (min-width: 875px) 24vw, 210px" width="600" height="420" loading="lazy" decoding="async" draggable="false" alt="Querying databases with SQL 101. Turkcell Geleceği Yazanlar, 2026" data-t-alt="cert.sql"></button></li>
+      <li><button type="button" data-full="assets/img/certs/ies5.webp"><img src="assets/img/certs/ies5-s.webp" srcset="assets/img/certs/ies5-s.webp 600w, assets/img/certs/ies5-m.webp 900w" sizes="(min-width: 1420px) 340px, (min-width: 875px) 24vw, 210px" width="600" height="420" loading="lazy" decoding="async" draggable="false" alt="5th Istanbul Education Summit. Türkiye Maarif Foundation, 2025" data-t-alt="cert.ies5"></button></li>
+      <li><button type="button" data-full="assets/img/certs/ml.webp"><img src="assets/img/certs/ml-s.webp" srcset="assets/img/certs/ml-s.webp 600w, assets/img/certs/ml-m.webp 900w" sizes="(min-width: 1420px) 340px, (min-width: 875px) 24vw, 210px" width="600" height="420" loading="lazy" decoding="async" draggable="false" alt="Machine Learning. BTK Akademi, 2025" data-t-alt="cert.ml"></button></li>
+      <li><button type="button" data-full="assets/img/certs/ibm.webp"><img src="assets/img/certs/ibm-s.webp" srcset="assets/img/certs/ibm-s.webp 600w, assets/img/certs/ibm-m.webp 900w" sizes="(min-width: 1420px) 340px, (min-width: 875px) 24vw, 210px" width="600" height="420" loading="lazy" decoding="async" draggable="false" alt="Artificial Intelligence Essentials. IBM, 2025" data-t-alt="cert.ibm"></button></li>
+      <li><button type="button" data-full="assets/img/certs/ros.webp"><img src="assets/img/certs/ros-s.webp" srcset="assets/img/certs/ros-s.webp 600w, assets/img/certs/ros-m.webp 900w" sizes="(min-width: 1420px) 340px, (min-width: 875px) 24vw, 210px" width="600" height="420" loading="lazy" decoding="async" draggable="false" alt="ROS 101, robot programming. IEEE İzmir University of Economics and MCFLY Robot Technologies" data-t-alt="cert.ros"></button></li>
+      <li><button type="button" data-full="assets/img/certs/baobab.webp"><img src="assets/img/certs/baobab-s.webp" srcset="assets/img/certs/baobab-s.webp 600w, assets/img/certs/baobab-m.webp 900w" sizes="(min-width: 1420px) 340px, (min-width: 875px) 24vw, 210px" width="600" height="420" loading="lazy" decoding="async" draggable="false" alt="Intermediate Python for Data Analysis. Baobab and Arizona State University, 2025" data-t-alt="cert.baobab"></button></li>
+      <li><button type="button" data-full="assets/img/certs/aws.webp"><img src="assets/img/certs/aws-s.webp" srcset="assets/img/certs/aws-s.webp 600w, assets/img/certs/aws-m.webp 900w" sizes="(min-width: 1420px) 340px, (min-width: 875px) 24vw, 210px" width="600" height="420" loading="lazy" decoding="async" draggable="false" alt="Cloud Computing with AWS. DevTown, 2023" data-t-alt="cert.aws"></button></li>
+      <li><button type="button" data-full="assets/img/certs/bio.webp"><img src="assets/img/certs/bio-s.webp" srcset="assets/img/certs/bio-s.webp 600w, assets/img/certs/bio-m.webp 900w" sizes="(min-width: 1420px) 340px, (min-width: 875px) 24vw, 210px" width="600" height="420" loading="lazy" decoding="async" draggable="false" alt="Bioinformatics Bootcamp. IEEE EMBS and Computer Society, İzmir University of Economics, 2024" data-t-alt="cert.bio"></button></li>
+      <li><button type="button" data-full="assets/img/certs/kaggle.webp"><img src="assets/img/certs/kaggle-s.webp" srcset="assets/img/certs/kaggle-s.webp 600w, assets/img/certs/kaggle-m.webp 900w" sizes="(min-width: 1420px) 340px, (min-width: 875px) 24vw, 210px" width="600" height="420" loading="lazy" decoding="async" draggable="false" alt="Python Coder badge. Kaggle" data-t-alt="cert.kaggle"></button></li>
+      <li><button type="button" data-full="assets/img/certs/gdsc.webp"><img src="assets/img/certs/gdsc-s.webp" srcset="assets/img/certs/gdsc-s.webp 600w, assets/img/certs/gdsc-m.webp 900w" sizes="(min-width: 1420px) 340px, (min-width: 875px) 24vw, 210px" width="600" height="420" loading="lazy" decoding="async" draggable="false" alt="Python Master Class. Google Developer Student Clubs KIIT and DevTown" data-t-alt="cert.gdsc"></button></li>
+      <li><button type="button" data-full="assets/img/certs/datocracy.webp"><img src="assets/img/certs/datocracy-s.webp" srcset="assets/img/certs/datocracy-s.webp 600w, assets/img/certs/datocracy-m.webp 900w" sizes="(min-width: 1420px) 340px, (min-width: 875px) 24vw, 210px" width="600" height="420" loading="lazy" decoding="async" draggable="false" alt="Managing Data and AI Responsibly. Datocracy, 2025" data-t-alt="cert.datocracy"></button></li>
+      <li><button type="button" data-full="assets/img/certs/turkish.webp"><img src="assets/img/certs/turkish-s.webp" srcset="assets/img/certs/turkish-s.webp 600w, assets/img/certs/turkish-m.webp 900w" sizes="(min-width: 1420px) 340px, (min-width: 875px) 24vw, 210px" width="600" height="420" loading="lazy" decoding="async" draggable="false" alt="Advanced Turkish, level C1+. Kırıkkale University TÖMER, 960 hours, 2024" data-t-alt="cert.turkish"></button></li>
+      <li><button type="button" data-full="assets/img/certs/extern.webp"><img src="assets/img/certs/extern-s.webp" srcset="assets/img/certs/extern-s.webp 600w, assets/img/certs/extern-m.webp 900w" sizes="(min-width: 1420px) 340px, (min-width: 875px) 24vw, 210px" width="600" height="420" loading="lazy" decoding="async" draggable="false" alt="Marine and Community Conservation Externship. National Geographic Society and The Nature Conservancy, 2025" data-t-alt="cert.extern"></button></li>
+      <li><button type="button" data-full="assets/img/certs/tujenge.webp"><img src="assets/img/certs/tujenge-s.webp" srcset="assets/img/certs/tujenge-s.webp 600w, assets/img/certs/tujenge-m.webp 900w" sizes="(min-width: 1420px) 340px, (min-width: 875px) 24vw, 210px" width="600" height="420" loading="lazy" decoding="async" draggable="false" alt="Tujenge Scholars Program. Tujenge Africa Foundation, 2023" data-t-alt="cert.tujenge"></button></li>
+      <li><button type="button" data-full="assets/img/certs/thinking.webp"><img src="assets/img/certs/thinking-s.webp" srcset="assets/img/certs/thinking-s.webp 600w, assets/img/certs/thinking-m.webp 900w" sizes="(min-width: 1420px) 340px, (min-width: 875px) 24vw, 210px" width="600" height="420" loading="lazy" decoding="async" draggable="false" alt="Creative and Critical Thinking. IBM on Coursera, 2025" data-t-alt="cert.thinking"></button></li>
+      <li><button type="button" data-full="assets/img/certs/systech.webp"><img src="assets/img/certs/systech-s.webp" srcset="assets/img/certs/systech-s.webp 600w, assets/img/certs/systech-m.webp 900w" sizes="(min-width: 1420px) 340px, (min-width: 875px) 24vw, 210px" width="600" height="420" loading="lazy" decoding="async" draggable="false" alt="SYSTECH’24 career seminar. Kırıkkale University, 2024" data-t-alt="cert.systech"></button></li>
+      <li><button type="button" data-full="assets/img/certs/maarif.webp"><img src="assets/img/certs/maarif-s.webp" srcset="assets/img/certs/maarif-s.webp 600w, assets/img/certs/maarif-m.webp 900w" sizes="(min-width: 1420px) 340px, (min-width: 875px) 24vw, 210px" width="600" height="420" loading="lazy" decoding="async" draggable="false" alt="4th Istanbul Education Summit. Türkiye Maarif Foundation, 2024" data-t-alt="cert.maarif"></button></li>
+      <li><button type="button" data-full="assets/img/certs/career.webp"><img src="assets/img/certs/career-s.webp" srcset="assets/img/certs/career-s.webp 600w, assets/img/certs/career-m.webp 900w" sizes="(min-width: 1420px) 340px, (min-width: 875px) 24vw, 210px" width="600" height="420" loading="lazy" decoding="async" draggable="false" alt="Internship Career Summit. PythianGo, 2025" data-t-alt="cert.career"></button></li>
+      <li><button type="button" data-full="assets/img/certs/skillected.webp"><img src="assets/img/certs/skillected-s.webp" srcset="assets/img/certs/skillected-s.webp 600w, assets/img/certs/skillected-m.webp 900w" sizes="(min-width: 1420px) 340px, (min-width: 875px) 24vw, 210px" width="600" height="420" loading="lazy" decoding="async" draggable="false" alt="Build your first ML model. SkillEcted, 2025" data-t-alt="cert.skillected"></button></li>
+      <li><button type="button" data-full="assets/img/certs/icyf.webp"><img src="assets/img/certs/icyf-s.webp" srcset="assets/img/certs/icyf-s.webp 600w, assets/img/certs/icyf-m.webp 900w" sizes="(min-width: 1420px) 340px, (min-width: 875px) 24vw, 210px" width="600" height="420" loading="lazy" decoding="async" draggable="false" alt="New Media Literacy. ICYF Academy, 2025" data-t-alt="cert.icyf"></button></li>
+      <li><button type="button" data-full="assets/img/certs/canva-ai.webp"><img src="assets/img/certs/canva-ai-s.webp" srcset="assets/img/certs/canva-ai-s.webp 600w, assets/img/certs/canva-ai-m.webp 900w" sizes="(min-width: 1420px) 340px, (min-width: 875px) 24vw, 210px" width="600" height="420" loading="lazy" decoding="async" draggable="false" alt="Canva Talks, AI in the classroom. Canva and Etkin Kampüs, 2025" data-t-alt="cert.canva-ai"></button></li>
+      <li><button type="button" data-full="assets/img/certs/t3.webp"><img src="assets/img/certs/t3-s.webp" srcset="assets/img/certs/t3-s.webp 600w, assets/img/certs/t3-m.webp 900w" sizes="(min-width: 1420px) 340px, (min-width: 875px) 24vw, 210px" width="600" height="420" loading="lazy" decoding="async" draggable="false" alt="Using LinkedIn well, from zero to one hundred. T3 Vakfı Kırıkkale, 2025" data-t-alt="cert.t3"></button></li>
+      <li><button type="button" data-full="assets/img/certs/canva-edu.webp"><img src="assets/img/certs/canva-edu-s.webp" srcset="assets/img/certs/canva-edu-s.webp 600w, assets/img/certs/canva-edu-m.webp 900w" sizes="(min-width: 1420px) 340px, (min-width: 875px) 24vw, 210px" width="600" height="420" loading="lazy" decoding="async" draggable="false" alt="Digital Teachers Summit. Canva and Etkin Kampüs, 2024" data-t-alt="cert.canva-edu"></button></li>
+      <li><button type="button" data-full="assets/img/certs/greatlearn.webp"><img src="assets/img/certs/greatlearn-s.webp" srcset="assets/img/certs/greatlearn-s.webp 600w, assets/img/certs/greatlearn-m.webp 900w" sizes="(min-width: 1420px) 340px, (min-width: 875px) 24vw, 210px" width="600" height="420" loading="lazy" decoding="async" draggable="false" alt="Python Fundamentals for Beginners. Great Learning, 2023" data-t-alt="cert.greatlearn"></button></li>
+      <li><button type="button" data-full="assets/img/certs/awscareer.webp"><img src="assets/img/certs/awscareer-s.webp" srcset="assets/img/certs/awscareer-s.webp 600w, assets/img/certs/awscareer-m.webp 900w" sizes="(min-width: 1420px) 340px, (min-width: 875px) 24vw, 210px" width="600" height="420" loading="lazy" decoding="async" draggable="false" alt="Career counselling webinar. AWS Community Builders Bangladesh, 2023" data-t-alt="cert.awscareer"></button></li>
+      <li><button type="button" data-full="assets/img/certs/gasc.webp"><img src="assets/img/certs/gasc-s.webp" srcset="assets/img/certs/gasc-s.webp 600w, assets/img/certs/gasc-m.webp 900w" sizes="(min-width: 1420px) 340px, (min-width: 875px) 24vw, 210px" width="600" height="420" loading="lazy" decoding="async" draggable="false" alt="Community health volunteer. GASC Tugiramagarameza, Bujumbura, 2023" data-t-alt="cert.gasc"></button></li>
+      <li><button type="button" data-full="assets/img/certs/merit.webp"><img src="assets/img/certs/merit-s.webp" srcset="assets/img/certs/merit-s.webp 600w, assets/img/certs/merit-m.webp 900w" sizes="(min-width: 1420px) 340px, (min-width: 875px) 24vw, 210px" width="600" height="420" loading="lazy" decoding="async" draggable="false" alt="Certificate of Merit. Lycée du Lac Tanganyika, Burundi, 2021" data-t-alt="cert.merit"></button></li>
+    </ul>
+  </div>
+  <div class="wrap cert-bar">
+    <div><h3 data-cert-title></h3><p data-cert-from></p></div>
+    <div class="arrows">
+      <button type="button" data-turn="-1" aria-label="Previous certificate" data-t-aria-label="prev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+      <button type="button" data-turn="1" aria-label="Next certificate" data-t-aria-label="next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<section class="section clients" id="clients">
+  <div class="wrap">
+    <h2 data-t="voices.h" data-lines>What clients say</h2>
+    <div class="voices" data-voices>
+      <div class="quotes">
+        <blockquote class="on" data-t="voice.diallo">Collaborating with Paccy Developer was an excellent experience. The work was delivered on schedule, with impressive quality and consistent responsiveness to our needs.</blockquote>
+        <blockquote data-t="voice.jean-marie">My expectations were exceeded. They delivered high-quality work on time and were very responsive.</blockquote>
+        <blockquote data-t="voice.lyse">I’m so grateful to Paccy Developer. It was a life-changing experience working with them.</blockquote>
+        <blockquote data-t="voice.attalie">I’m happy with the work done by the Paccy Developer group, and I look forward to working with them again.</blockquote>
+      </div>
+      <div class="faces" data-in>
+        <button type="button" aria-pressed="true"><img src="assets/img/diallo.webp" width="192" height="192" loading="lazy" decoding="async" alt=""><span><strong>Ousmane Diallo</strong><span data-t="voice.diallo.r">Islamic sciences student</span></span></button>
+        <button type="button" aria-pressed="false"><img src="assets/img/jean-marie.webp" width="192" height="192" loading="lazy" decoding="async" alt=""><span><strong>Jean Marie</strong><span data-t="voice.jean-marie.r">Civil engineer</span></span></button>
+        <button type="button" aria-pressed="false"><img src="assets/img/lyse.webp" width="192" height="192" loading="lazy" decoding="async" alt=""><span><strong>Lyse Claudia</strong><span data-t="voice.lyse.r">Software engineer</span></span></button>
+        <button type="button" aria-pressed="false"><img src="assets/img/attalie.webp" width="192" height="192" loading="lazy" decoding="async" alt=""><span><strong>Alain Attalie</strong><span data-t="voice.attalie.r">Statistician</span></span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <svg class="ring" data-spin viewBox="0 0 118 118" aria-hidden="true"><circle class="a" cx="59" cy="59" r="54" pathLength="360" stroke-dasharray="146 400" transform="rotate(180 59 59)"/><circle class="b" cx="59" cy="59" r="54" pathLength="360" stroke-dasharray="147 400" transform="rotate(33 59 59)"/></svg>
+  <div class="wrap">
+    <div>
+      <h2 data-t="contact.h" data-lines>Have a project in mind?</h2>
+      <p class="lede" data-t="contact.p" data-in>Tell me about the idea or the problem. I read every message and reply myself.</p>
+      <address data-in>
+        <a href="mailto:sabumukizapaci89@gmail.com">sabumukizapaci89@gmail.com</a>
+        <a href="tel:+905011383971">+90 501 138 39 71</a>
+        <a href="https://www.linkedin.com/in/pacifique-nsabumukiza-8a9b28276/" target="_blank" rel="noopener">LinkedIn</a>
+      </address>
+    </div>
+    <form action="https://formsubmit.co/sabumukizapaci89@gmail.com" method="post" data-in>
+      <input type="hidden" name="_template" value="table"><input type="hidden" name="_next" value="https://paccywebdev.github.io/Pacifique-Nsabumukiza/#contact">
+      <label class="trap" aria-hidden="true">Leave this empty<input name="_honey" tabindex="-1" autocomplete="off"></label>
+      <label><span data-t="form.name">Your name</span><input name="name" autocomplete="name" required></label>
+      <label><span data-t="form.email">Your email</span><input name="email" type="email" autocomplete="email" required></label>
+      <label class="full"><span data-t="form.subject">Subject</span><input name="subject" required></label>
+      <label class="full"><span data-t="form.message">Message</span><textarea name="message" rows="6" required></textarea></label>
+      <div class="full form-end">
+        <button class="btn" data-t="form.send">Send message</button>
+        <p class="note" role="status" data-t="form.note">Your message goes straight to my inbox.</p>
+      </div>
+    </form>
+  </div>
+</section>
+</main>
+
+<dialog class="proj-dlg" aria-labelledby="pd-title">
+  <div class="wipe2" aria-hidden="true"></div>
+  <div class="sheet">
+    <div class="bar"><button type="button" class="link" data-pd-close data-t="back">Back to projects</button><div class="arrows">
+      <button type="button" data-pd="-1" aria-label="Previous project" data-t-aria-label="p.prev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+      <button type="button" data-pd="1" aria-label="Next project" data-t-aria-label="p.next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div></div>
+    <div class="body"><figure><img alt="" data-pd-img></figure><div class="txt"><p class="tag" data-pd-tag></p><h2 id="pd-title" tabindex="-1"></h2><div data-pd-info></div></div></div>
+  </div>
+</dialog>
+<dialog class="cert-dlg" aria-labelledby="dlg-title">
+  <img alt="" data-dlg-img>
+  <footer><div><h3 id="dlg-title"></h3><p data-dlg-from></p></div><button type="button" class="btn" data-close data-t="close">Close</button></footer>
+</dialog>
+<button type="button" class="mouse3d" aria-label="Back to the top" data-t-aria-label="totop" hidden><i></i><canvas width="192" height="192" aria-hidden="true"></canvas></button>
+<footer class="foot">
+  <div class="wrap">
+    <p>© <span data-year>2026</span> Pacifique Nsabumukiza</p>
+    <ul>
+      <li><a href="https://www.linkedin.com/in/pacifique-nsabumukiza-8a9b28276/" rel="me noopener" target="_blank">LinkedIn</a></li>
+      <li><a href="https://github.com/Pacifique24-nsab/" rel="me noopener" target="_blank">GitHub</a></li>
+      <li><a href="https://x.com/Nsab_paccy257" rel="me noopener" target="_blank">X</a></li>
+      <li><a href="https://www.instagram.com/paccy_257/" rel="me noopener" target="_blank">Instagram</a></li>
+      <li><a href="https://www.facebook.com/paccy.sabumukiza" rel="me noopener" target="_blank">Facebook</a></li>
+      <li><a href="single.html" data-t="foot.studio">Paccy Developer studio</a></li>
+    </ul>
+  </div>
+</footer>
+<script>
+/* Google Analytics, loaded after the page so it never slows it down */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
+gtag("js",new Date());gtag("config","G-LGN7MEN5KM");
+addEventListener("load",function(){setTimeout(function(){var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id=G-LGN7MEN5KM";document.head.append(s)},1500)});
+</script>
 </body>
-	</html>
+</html>
