@@ -462,7 +462,7 @@ if (voices) {
   setInterval(() => { if (stopped || held || !shown || document.hidden || ++turns > 8) return; say((now + 1) % q.length); }, 6500);
 }
 
-/* ---------- Contact form: sends the message to my inbox through formsubmit.co ---------- */
+/* ---------- Contact form: sends the message to my inbox through web3forms.com ---------- */
 $("form")?.addEventListener("submit", async e => {
   e.preventDefault();
   const f = e.target, note = $(".note", f), d = Object.fromEntries(new FormData(f)), to = "sabumukizapaci89@gmail.com";
@@ -475,13 +475,13 @@ $("form")?.addEventListener("submit", async e => {
     note.append(" ", a);
   };
   f.setAttribute("aria-busy", "true"); say("busy");
-  // The service is sometimes slow (over a minute), so explain the wait instead of giving up early.
+  // On a slow connection, explain the wait instead of giving up early.
   const slow = setTimeout(() => { say("slow"); byMail(); }, 8000);
   let sent = false;
   try {
-    const stop = new AbortController(), wait = setTimeout(() => stop.abort(), 120000);
-    const r = await fetch("https://formsubmit.co/ajax/" + to, { method: "POST", keepalive: true, signal: stop.signal, headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify({ name: d.name, email: d.email, subject: d.subject, message: d.message, _subject: "Portfolio: " + d.subject, _replyto: d.email, _template: "table", _url: "https://paccywebdev.github.io/Pacifique-Nsabumukiza/" }) });
+    const stop = new AbortController(), wait = setTimeout(() => stop.abort(), 60000);
+    const r = await fetch(f.action, { method: "POST", keepalive: true, signal: stop.signal, headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({ access_key: d.access_key, from_name: d.from_name, name: d.name, email: d.email, replyto: d.email, subject: "Portfolio: " + d.subject, message: d.message }) });
     clearTimeout(wait);
     sent = r.ok && String((await r.json()).success) === "true";
   } catch {}

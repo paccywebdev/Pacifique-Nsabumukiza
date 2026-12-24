@@ -22,10 +22,10 @@ Add a certificate
   assets/js/i18n.js.
 
 Contact form
-  Messages are sent to your Gmail through formsubmit.co (free, no account).
-  The first message sent from the live site makes FormSubmit email you an
-  activation link. Click it once. To change the address, replace it in
-  index.html and assets/js/site.js.
+  Messages are sent to your Gmail through web3forms.com (free, 250 a month).
+  To receive them at another address, create a form for it on web3forms.com
+  and replace the access_key value in index.html. The key is public, so it is
+  fine to have it in the code.
 
 Link to one language
   Add ?lang=fr, ?lang=tr or ?lang=en to the address.
