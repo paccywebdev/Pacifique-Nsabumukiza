@@ -31,7 +31,7 @@ function fill(el) { if (!calm.matches) words(el, w => { const s = document.creat
 const english = {}, attrs = ["aria-label", "alt", "content"];
 $$("[data-t]").forEach(e => { english[e.dataset.t] ??= e.textContent; });
 attrs.forEach(a => $$(`[data-t-${a}]`).forEach(e => { english[e.getAttribute("data-t-" + a)] ??= e.getAttribute(a); }));
-Object.assign(english, { "scan.face": "Pacifique", "scan.suit": "Computer engineer", "scan.hands": "Builder", "form.busy": "Sending…", "form.done": "Thank you, your message has arrived. I will reply soon.", "form.fail": "The message could not be sent. Your text is still here:", "form.mail": "send it by email instead" });
+Object.assign(english, { "scan.face": "Pacifique", "scan.suit": "Computer engineer", "scan.hands": "Builder", "form.busy": "Sending. This can take a few seconds.", "form.slow": "Still sending. Please keep this page open, or", "form.done": "Thank you, your message has arrived. I will reply soon.", "form.fail": "The message could not be sent. Your text is still here:", "form.mail": "send it by email instead" });
 let lang = "en";
 const t = k => (lang !== "en" && window.I18N?.[lang]?.[k]) || english[k] || "";
 const onLang = [];
@@ -468,22 +468,27 @@ $("form")?.addEventListener("submit", async e => {
   const f = e.target, note = $(".note", f), d = Object.fromEntries(new FormData(f)), to = "sabumukizapaci89@gmail.com";
   if (f.getAttribute("aria-busy") === "true" || d._honey) return;
   const say = (k, cls = "") => { note.dataset.t = "form." + k; note.className = "note " + cls; note.textContent = t("form." + k); };
+  // The visitor always has a second way out: a link that opens the same text in their email app.
+  const byMail = () => {
+    const a = document.createElement("a"); a.textContent = t("form.mail"); a.dataset.t = "form.mail";
+    a.href = `mailto:${to}?subject=${encodeURIComponent(d.subject)}&body=${encodeURIComponent(`${d.message}\n\n${d.name}\n${d.email}`)}`;
+    note.append(" ", a);
+  };
   f.setAttribute("aria-busy", "true"); say("busy");
+  // The service is sometimes slow (over a minute), so explain the wait instead of giving up early.
+  const slow = setTimeout(() => { say("slow"); byMail(); }, 8000);
   let sent = false;
   try {
-    const stop = new AbortController(), wait = setTimeout(() => stop.abort(), 15000);
-    const r = await fetch("https://formsubmit.co/ajax/" + to, { method: "POST", signal: stop.signal, headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify({ name: d.name, email: d.email, subject: d.subject, message: d.message, _subject: "Portfolio: " + d.subject, _replyto: d.email, _template: "table" }) });
+    const stop = new AbortController(), wait = setTimeout(() => stop.abort(), 120000);
+    const r = await fetch("https://formsubmit.co/ajax/" + to, { method: "POST", keepalive: true, signal: stop.signal, headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({ name: d.name, email: d.email, subject: d.subject, message: d.message, _subject: "Portfolio: " + d.subject, _replyto: d.email, _template: "table", _url: "https://paccywebdev.github.io/Pacifique-Nsabumukiza/" }) });
     clearTimeout(wait);
     sent = r.ok && String((await r.json()).success) === "true";
   } catch {}
-  f.removeAttribute("aria-busy");
+  clearTimeout(slow); f.removeAttribute("aria-busy");
   if (sent) { f.reset(); say("done", "ok"); return; }
-  // Nothing is lost if the service is down: the text stays, with a link that opens it in the visitor's email app.
-  say("fail", "bad");
-  const a = document.createElement("a"); a.textContent = t("form.mail"); a.dataset.t = "form.mail";
-  a.href = `mailto:${to}?subject=${encodeURIComponent(d.subject)}&body=${encodeURIComponent(`${d.message}\n\n${d.name}\n${d.email}`)}`;
-  note.append(" ", a);
+  // Nothing is lost if the service is down: the text stays in the form.
+  say("fail", "bad"); byMail();
 });
 
 $$("[data-year]").forEach(e => { e.textContent = new Date().getFullYear(); });
