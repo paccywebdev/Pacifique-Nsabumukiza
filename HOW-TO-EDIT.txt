@@ -27,6 +27,10 @@ Contact form
   and replace the access_key value in index.html. The key is public, so it is
   fine to have it in the code.
 
+After changing site.css, site.js or i18n.js
+  Change the number after ?v= next to that file in index.html and single.html,
+  so visitors get the new version and not a saved copy.
+
 Link to one language
   Add ?lang=fr, ?lang=tr or ?lang=en to the address.
 

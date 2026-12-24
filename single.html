@@ -25,9 +25,9 @@ d.dataset.theme=t;if(t==="dark")document.querySelector("meta[name=theme-color]")
 /* Fetch the two main fonts early. Skipped when the file is opened from a folder, where browsers block it */
 if(location.protocol!=="file:")["gabarito","hanken-grotesk"].forEach(function(f){var l=document.createElement("link");l.rel="preload";l.as="font";l.type="font/woff2";l.crossOrigin="";l.href="assets/fonts/"+f+"-latin-wght-normal.woff2";document.head.append(l)})
 </script>
-<link rel="stylesheet" href="assets/css/site.css">
-<script src="assets/js/i18n.js" defer onerror="document.documentElement.classList.remove('js')"></script>
-<script src="assets/js/site.js" defer onerror="document.documentElement.classList.remove('js')"></script>
+<link rel="stylesheet" href="assets/css/site.css?v=253ec994">
+<script src="assets/js/i18n.js?v=7a658f9a" defer onerror="document.documentElement.classList.remove('js')"></script>
+<script src="assets/js/site.js?v=1348686c" defer onerror="document.documentElement.classList.remove('js')"></script>
 </head>
 <body>
 <a class="skip" href="#main" data-t="skip">Skip to content</a>
