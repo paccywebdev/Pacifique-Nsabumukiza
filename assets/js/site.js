@@ -455,39 +455,55 @@ c=c*(.42+.68*f)+g*.35-pow(1.-k,2.5)*.22;float a=smoothstep(0.,.16,k);gl_FragColo
 addEventListener("scroll", startMouse, { once: true, passive: true });
 addEventListener("load", () => setTimeout(startMouse, 2500));
 
-/* ---------- Cursor: small dots wake up behind the page where it passes, then settle again ---------- */
-if (!calm.matches && matchMedia("(hover: hover) and (pointer: fine)").matches) {
-  const cv2 = document.createElement("canvas"), c2 = cv2.getContext("2d"), G = 24, R = 132, heat = new Map();
+/* ---------- Small dots wake up behind the page where the cursor or finger passes, then settle again ---------- */
+if (!calm.matches) {
+  const cv2 = document.createElement("canvas"), c2 = cv2.getContext("2d"), heat = new Map();
   cv2.className = "trace"; cv2.setAttribute("aria-hidden", "true"); document.body.prepend(cv2);
-  let to = null, at = null, raf2 = 0, lastT = 0, power = 0, stamp = 0;
-  const fit = () => { const k = Math.min(2, devicePixelRatio || 1); cv2.width = innerWidth * k; cv2.height = innerHeight * k; c2.setTransform(k, 0, 0, k, 0, 0); };
+  // a computer gets the full effect, a tablet the same with a ripple, a phone a smaller and quicker one
+  const MOUSE = { G: 24, R: 132, top: .8, cool: 2.4, wave: 0 }, TABLET = { G: 24, R: 132, top: .8, cool: 2.8, wave: 190 }, PHONE = { G: 20, R: 84, top: .7, cool: 4, wave: 128 };
+  let s = MOUSE, to = null, at = null, raf2 = 0, lastT = 0, power = 0, stamp = 0, hit = 0, W2 = 0, H2 = 0, ox = 0, oy = 0;
+  const fit = (w, h) => { if (w === W2 && h === H2) return; W2 = w; H2 = h; const k = Math.min(2, devicePixelRatio || 1); cv2.width = w * k; cv2.height = h * k; cv2.style.width = w + "px"; cv2.style.height = h + "px"; c2.setTransform(k, 0, 0, k, 0, 0); };
   const paint = now => {
-    const dt = Math.min(.05, (now - lastT) / 1000 || .016); lastT = now;
+    const dt = Math.min(.05, (now - lastT) / 1000 || .016), live = now - stamp < 140, wave = s.wave && now - hit < 620 ? (now - hit) / 620 : 1; lastT = now;
     at.x += (to.x - at.x) * (1 - Math.exp(-13 * dt)); at.y += (to.y - at.y) * (1 - Math.exp(-13 * dt));
-    power += ((now - stamp < 140 ? 1 : 0) - power) * (1 - Math.exp(-(now - stamp < 140 ? 10 : 2.6) * dt));
-    const px = at.x + scrollX, py = at.y + scrollY;
-    // warm the dots around the cursor
-    for (let i = Math.ceil((px - R) / G); i * G <= px + R; i++) for (let j = Math.ceil((py - R) / G); j * G <= py + R; j++) {
-      const d = Math.hypot(i * G - px, j * G - py) / R; if (d >= 1) continue;
-      const e = (1 - d * d) ** 2 * power, k = i + "," + j, h = heat.get(k);
-      if (!h) heat.set(k, { x: i * G, y: j * G, e: 0, g: e }); else h.g = e;
+    power += ((live ? 1 : 0) - power) * (1 - Math.exp(-(live ? 10 : 2.6) * dt));
+    const touch = s !== MOUSE, px = at.x + (touch ? 0 : scrollX), py = at.y + (touch ? 0 : scrollY), sx = touch ? ox : scrollX, sy = touch ? oy : scrollY;
+    const G = s.G, R = s.R, reach = wave < 1 ? Math.max(R, s.wave) : R, front = 18 + (s.wave - 18) * (1 - (1 - wave) ** 2);
+    // warm the dots around the pointer, and those the ripple is passing
+    for (let i = Math.ceil((px - reach) / G); i * G <= px + reach; i++) for (let j = Math.ceil((py - reach) / G); j * G <= py + reach; j++) {
+      const r = Math.hypot(i * G - px, j * G - py); if (r >= reach) continue;
+      let e = r < R ? (1 - (r / R) ** 2) ** 2 * power : 0;
+      if (wave < 1) e = Math.max(e, Math.exp(-(((r - front) / 17) ** 2)) * (1 - wave) * .95);
+      const k = i + "," + j, h = heat.get(k);
+      if (h) h.g = e; else if (e > .01) heat.set(k, { x: i * G, y: j * G, e: 0, g: e });
     }
-    c2.clearRect(0, 0, innerWidth, innerHeight); c2.fillStyle = root.dataset.theme === "dark" ? "#b1b493" : "#8f9369";
+    c2.clearRect(0, 0, W2, H2); c2.fillStyle = root.dataset.theme === "dark" ? "#b1b493" : "#8f9369";
     heat.forEach((h, k) => {
-      h.e += (h.g - h.e) * (1 - Math.exp(-(h.g > h.e ? 14 : 2.4) * dt)); h.g = 0;
-      if (h.e < .012 && now - stamp > 140) { heat.delete(k); return; }
-      // the dots lean away from the cursor, as if it pressed into the page
+      h.e += (h.g - h.e) * (1 - Math.exp(-(h.g > h.e ? 14 : s.cool) * dt)); h.g = 0;
+      if (h.e < .012 && !live && wave >= 1) { heat.delete(k); return; }
+      // the dots lean away, as if the page were pressed
       const dx = h.x - px, dy = h.y - py, d = Math.hypot(dx, dy) || 1, push = d < R ? 7 * power * Math.sin(Math.PI * d / R) : 0;
-      c2.globalAlpha = Math.min(.8, h.e * .95); c2.beginPath(); c2.arc(h.x - scrollX + dx / d * push, h.y - scrollY + dy / d * push, .9 + h.e * 1.7, 0, 7); c2.fill();
+      c2.globalAlpha = Math.min(s.top, h.e * .95); c2.beginPath(); c2.arc(h.x - sx + dx / d * push, h.y - sy + dy / d * push, .9 + h.e * 1.7, 0, 7); c2.fill();
     });
-    if (heat.size || now - stamp < 200) raf2 = requestAnimationFrame(paint); else { raf2 = 0; at = null; cv2.classList.remove("on"); }
+    if (heat.size || live || wave < 1) raf2 = requestAnimationFrame(paint); else { raf2 = 0; at = null; cv2.classList.remove("on"); }
   };
-  fit(); addEventListener("resize", fit);
+  const wake2 = () => { stamp = performance.now(); if (!raf2) { cv2.classList.add("on"); lastT = stamp; raf2 = requestAnimationFrame(paint); } };
   addEventListener("pointermove", e => {
-    if (e.pointerType !== "mouse") return;
-    to = { x: e.clientX, y: e.clientY }; at = at || { ...to }; stamp = performance.now();
-    if (!raf2) { cv2.classList.add("on"); lastT = stamp; raf2 = requestAnimationFrame(paint); }
+    if (e.pointerType !== "mouse" || !canHover) return;
+    if (s !== MOUSE) { s = MOUSE; heat.clear(); at = null; cv2.style.cssText = ""; W2 = 0; }
+    fit(innerWidth, innerHeight); to = { x: e.clientX, y: e.clientY }; at = at || { ...to }; wake2();
   }, { passive: true });
+  // Touch: the canvas is laid on the page itself, so it moves with the scroll and never trembles.
+  addEventListener("touchstart", e => {
+    const f = e.touches[0]; if (e.touches.length > 1 || (e.target instanceof Element && e.target.closest("dialog,input,textarea"))) return;
+    if (s === MOUSE) heat.clear();
+    s = Math.min(innerWidth, innerHeight) >= 600 ? TABLET : PHONE;
+    const side = s.wave * 2 + 160, w = Math.min(innerWidth, side), h = Math.min(root.scrollHeight, side);
+    ox = clamp(f.pageX - w / 2, 0, innerWidth - w); oy = clamp(f.pageY - h / 2, 0, root.scrollHeight - h);
+    fit(w, h); cv2.style.position = "absolute"; cv2.style.inset = "auto"; cv2.style.left = ox + "px"; cv2.style.top = oy + "px";
+    to = { x: f.pageX, y: f.pageY }; at = { ...to }; power = 0; hit = performance.now(); wake2();
+  }, { passive: true });
+  addEventListener("touchmove", e => { if (s === MOUSE || !at || e.touches.length > 1) return; const f = e.touches[0]; to = { x: f.pageX, y: f.pageY }; wake2(); }, { passive: true });
 }
 
 /* ---------- Contact form: sends the message to my inbox through web3forms.com ---------- */
