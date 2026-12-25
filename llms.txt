@@ -1,0 +1,45 @@
+# Pacifique Nsabumukiza (Paccy)
+
+> Pacifique Nsabumukiza, also known as Paccy, is a computer engineering student at Kırıkkale University in Türkiye. He builds computer vision, embedded and web projects.
+
+- Full name: Pacifique Nsabumukiza. Known as: Paccy
+- University: Kırıkkale University (Kırıkkale Üniversitesi), Computer Engineering
+- Based in: Ankara, Türkiye
+- Languages: English, French, Turkish, Kirundi, Kinyarwanda, Swahili
+- Research interests: computer vision, specifically object detection and visual language models
+- Founder of EDYsystem, and works as a developer under the name Paccy Developer
+- Contact: https://paccywebdev.github.io/Pacifique-Nsabumukiza/#contact
+
+## Recognition
+
+- 3rd place, Gazi AI Tech 2026, with the EngelsizRota team (100 finalists chosen from 1,035 applications)
+- 6th in Türkiye, TÜBİTAK 2242 Food and Agriculture, July 2026, with SeraGözcü
+- 8th of 32 finalist teams, TEKNOFEST 2026, technology against addiction, with KUMARÖLÇER
+- First in his high school, Lycée du Lac Tanganyika, and among the top 10 percent in Burundi, 2021
+
+## Projects
+
+- SeraGözcü (team project): a camera on a rail that finds ripe strawberries in the greenhouse in real time, with YOLO on a Jetson Orin Nano
+- KUMARÖLÇER (team project): finds gambling mechanics hidden in mobile games and gives each game a risk grade from A to E
+- DentalVision: a research prototype that marks nine dental conditions in a panoramic X-ray. Not a medical device
+- Gait ID: ongoing research on recognising a person by the way they walk, from video
+- EngelsizRota (team project, contributor): walking routes that avoid steps and obstacles, for people with reduced mobility
+- 20A Industrial Automator: a four-layer ESP32 board, designed in KiCad, that switches loads up to 20 A over Wi-Fi and Bluetooth
+- EDYsystem: a school management platform with an AI companion for teachers and students
+- Marine plastic detection: a YOLO26s model that finds plastic waste under water, 99.5% mAP50 on its own dataset
+- The Coast at a Crossroads: an interactive story on pollution along the Turkish Black Sea coast, from a National Geographic Society externship
+
+## Pages
+
+- [Portfolio](https://paccywebdev.github.io/Pacifique-Nsabumukiza/): all 15 projects, prizes, certificates and skills, in English, French and Turkish
+- [Paccy Developer](https://paccywebdev.github.io/Pacifique-Nsabumukiza/single.html): websites, software and branding
+- [CV in English](https://paccywebdev.github.io/Pacifique-Nsabumukiza/images/Pacifique-Nsabumukiza-CV.pdf)
+- [CV in Turkish](https://paccywebdev.github.io/Pacifique-Nsabumukiza/images/Pacifique-Nsabumukiza-CV-TR.pdf)
+
+## Official profiles
+
+- [LinkedIn](https://www.linkedin.com/in/pacifique-nsabumukiza-8a9b28276/)
+- [GitHub](https://github.com/Pacifique24-nsab)
+- [X](https://x.com/Nsab_paccy257)
+- [Instagram](https://www.instagram.com/paccy_257/)
+- [Facebook](https://www.facebook.com/paccy.sabumukiza)

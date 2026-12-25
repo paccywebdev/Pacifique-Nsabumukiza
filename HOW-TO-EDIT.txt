@@ -61,3 +61,11 @@ Icons
 
 Put it online
   Commit and push the whole folder to GitHub. GitHub Pages updates by itself.
+
+Google and AI assistants
+  index.html has a block "application/ld+json" that says who you are and which
+  profiles are yours. llms.txt says the same in plain text for AI tools.
+  sitemap.xml lists the pages, and robots.txt lets everyone read them.
+  When a prize or project changes, update llms.txt and that block too, and put
+  the new date in sitemap.xml.
+  When the site moves to a new address, change the address in all of them.

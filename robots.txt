@@ -1,0 +1,6 @@
+# Everyone is welcome: search engines and AI assistants
+# (Googlebot, Bingbot, OAI-SearchBot, Claude-SearchBot, PerplexityBot and the rest)
+User-agent: *
+Allow: /
+
+Sitemap: https://paccywebdev.github.io/Pacifique-Nsabumukiza/sitemap.xml
