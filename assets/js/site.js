@@ -89,25 +89,24 @@ function count(el) {
 }
 function dial(li) {
   if (calm.matches) return;
-  const v = +li.dataset.dial, out = $("strong span", li), d = 1000, delay = (parseFloat(li.style.getPropertyValue("--d")) || 0) * 1000 + 60;
+  const v = +li.dataset.dial, d = 1000, delay = (parseFloat(li.style.getPropertyValue("--d")) || 0) * 1000 + 60;
   const o = { duration: d, delay, easing: "cubic-bezier(.22,1,.3,1)", fill: "backwards" };
   li._a?.forEach(a => a.cancel());
   const a = $(".lv", li).animate({ strokeDasharray: ["0 200", `${v} 200`] }, o);
   li._a = [a, $(".tip", li).animate({ transform: ["rotate(0deg)", `rotate(${v * 3.6}deg)`] }, o)];
-  // the number reads the same eased progress as the ring, so they always agree
-  (function step() { if (li._a[0] !== a) return; const p = a.effect.getComputedTiming().progress ?? 1; out.textContent = Math.round(v * p); if (a.playState === "running" || a.pending) requestAnimationFrame(step); else out.textContent = v; })();
 }
 const seen = new IntersectionObserver(es => es.forEach(e => {
   // Anything already above the screen is shown as well, so jumping down never leaves gaps.
   if (!e.isIntersecting && e.boundingClientRect.top > 0) return;
   seen.unobserve(e.target);
-  if (e.target.hasAttribute("data-lines")) rise(e.target); else e.target.classList.add("in");
+  if (e.target.hasAttribute("data-lines")) rise(e.target); else e.target._in.classList.add("in");
   $$("[data-count]", e.target).forEach(count);
   if (e.target.dataset.dial) dial(e.target);
 }), { rootMargin: "0px 0px -9% 0px" });
 
-// Point at a skill (or tap it) to play its dial again.
-$$("[data-dial]").forEach(li => li.addEventListener(canHover ? "pointerenter" : "click", () => { if (li.classList.contains("in") && li._a?.[0].playState !== "running") dial(li); }));
+// Point at a project under a skill and its part of the ring lights up.
+$$(".u button").forEach(b => { const li = b.closest("li"), h = $$(".hi", li)[$$(".u button", li).indexOf(b)], f = on => () => h.classList.toggle("on", on); [["pointerenter", 1], ["focus", 1], ["pointerleave", 0], ["blur", 0]].forEach(([e, on]) => b.addEventListener(e, f(!!on))); });
+$$(".plus").forEach(b => b.addEventListener("click", () => { b.parentNode.classList.add("open"); const n = $(".more button", b.parentNode); b.remove(); n.focus({ preventScroll: true }); }));
 
 /* ---------- Scroll-linked motion: one frame per scroll event, transforms only ---------- */
 const spins = $$("[data-spin]"), drifts = $$("[data-drift]"), fills = $$("[data-fill]");
@@ -233,8 +232,8 @@ if (ring) {
   const list = $("ul", ring), cards = $$("li", list), n = cards.length, step = 22.5, all = n * step; // 16 places make a full turn; further cards wait behind
   const title = $("[data-cert-title]"), from = $("[data-cert-from]"), dlg = $(".cert-dlg");
   let ang = 0, goal = 0, vel = 0, down = null, moved = 0, raf = 0, radius = 0, lens = 1500, cur = -1, base = null, near = false, warm = false, prevT = 0;
-  const split = i => { const s = $("img", cards[i]).alt, k = s.search(/\. (?=\D)/), m = /^\d\. /.test(s) ? s.indexOf(". ", 4) : k; return [s.slice(0, m), s.slice(m + 2)]; };
-  const label = () => { const [a, b] = split(cur); title.textContent = a; from.textContent = b; };
+  const read = c => { const s = $("img", c).alt, k = s.search(/\. (?=\D)/), m = /^\d\. /.test(s) ? s.indexOf(". ", 4) : k; return [s.slice(0, m), s.slice(m + 2)]; };
+  const label = () => { const [a, b] = read(cards[cur]); title.textContent = a; from.textContent = b; };
   function place() {
     radius = cards[0].offsetWidth / 2 / Math.tan(Math.PI / 16) * 1.07;
     lens = clamp(innerWidth * 1.1, 900, 1700);
@@ -293,21 +292,31 @@ if (ring) {
   new IntersectionObserver(([e]) => { if (e.isIntersecting && cur >= 0 && base === null) { base = { y: scrollY, g: goal }; near = true; warm = true; draw(); } }, { rootMargin: "200px" }).observe(ring);
   ringScroll = y => { if (near && base) { goal = base.g - (y - base.y) * .045; run(); clearTimeout(settle); settle = setTimeout(() => { if (near) { const g = Math.round(goal / step) * step; base = { y: scrollY, g }; goal = g; run(); } }, 260); } };
 
+  /* the other certificates, in a grid under the ring */
+  const more = $$(".all-certs li"), allBtn = $("#certificates .all-btn"), grid = $(".all-certs");
+  const caps = () => more.forEach(c => { const [a, b] = read(c), s = $("strong", c), f = $("span", c); s.textContent = a; f.textContent = b; });
+  more.forEach(c => { const s = document.createElement("strong"), f = document.createElement("span"); [s, f].forEach(x => x.setAttribute("aria-hidden", "true")); $("button", c).append(s, f); $("button", c).addEventListener("click", e => show(c, e.currentTarget)); });
+  caps(); onLang.push(caps);
+  allBtn.addEventListener("click", () => {
+    const on = grid.classList.toggle("open"); allBtn.setAttribute("aria-expanded", on);
+    if (on && !calm.matches) more.forEach((c, i) => c.animate([{ transform: "translateY(34px)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 550, delay: Math.min(i, 11) * 35, easing: "cubic-bezier(.19,1,.22,1)", fill: "backwards" }));
+  });
+
   /* full-size view: the card flies open from where it stands */
   const big = $("[data-dlg-img]"); let opener = null;
   const box = () => { const f = big.getBoundingClientRect(), w = big.naturalWidth || 10, h = big.naturalHeight || 7, k = Math.min(f.width / w, f.height / h); return { x: f.left + f.width / 2, y: f.top + f.height / 2, w: w * k }; };
   const fly = r => { const b = box(); return { transform: `translate(${r.left + r.width / 2 - b.x}px,${r.top + r.height / 2 - b.y}px) scale(${r.width / b.w})` }; };
-  async function show(i, by) {
-    const btn = $("button", cards[i]), [a, b] = split(i), r = by.getBoundingClientRect();
-    opener = by; near = false; face(i);
+  async function show(c, by) {
+    const btn = $("button", c), [a, b] = read(c), i = cards.indexOf(c), r = by.getBoundingClientRect();
+    opener = by; near = false; if (i >= 0) face(i);
     big.src = btn.dataset.full; big.alt = a; $("#dlg-title").textContent = a; $("[data-dlg-from]").textContent = b;
     big.style.visibility = "hidden";
     try { await Promise.race([big.decode(), new Promise(r => setTimeout(r, 2500))]); } catch {}
     dlg.showModal(); big.style.visibility = "";
     if (!calm.matches) big.animate([fly(r), { transform: "none" }], { duration: 700, easing: "cubic-bezier(.19,1,.22,1)" });
   }
-  list.addEventListener("click", e => { const btn = e.target.closest("button"); if (!btn || moved >= 6) { moved = 0; return; } show(cards.indexOf(btn.closest("li")), btn); });
-  $$("[data-show-cert]").forEach(p => p.addEventListener("click", () => show(cards.findIndex(c => $("button", c).dataset.full.endsWith(`/${p.dataset.showCert}.webp`)), p)));
+  list.addEventListener("click", e => { const btn = e.target.closest("button"); if (!btn || moved >= 6) { moved = 0; return; } show(btn.closest("li"), btn); });
+  $$("[data-show-cert]").forEach(p => p.addEventListener("click", () => show([...cards, ...more].find(c => $("button", c).dataset.full.endsWith(`/${p.dataset.showCert}.webp`)), p)));
   const shut = async () => { if (!dlg.open || dlg._c) return; dlg._c = true; if (!calm.matches) await big.animate([{ transform: "none", opacity: 1 }, { ...fly(opener.getBoundingClientRect()), opacity: .2 }], { duration: 380, easing: "cubic-bezier(.6,0,.4,1)" }).finished.catch(() => {}); dlg.close(); dlg._c = false; opener.focus({ preventScroll: true }); };
   $("[data-close]").addEventListener("click", shut);
   dlg.addEventListener("cancel", e => { e.preventDefault(); shut(); });
@@ -358,7 +367,7 @@ if (pd) {
       const o = { duration: 420, easing: ease, fill: "both" }, b = sheet.animate({ clipPath: [cut(-17), cut(108)] }, o), a = veil.animate({ clipPath: [cut(-24), cut(100)] }, { ...o, delay: 60 });
       await a.finished.catch(() => {}); pd.close(); a.cancel(); b.cancel();
     } else pd.close();
-    if (opener.hasAttribute("data-open")) { // you may have stepped to another project: go to that one
+    if (opener.hasAttribute("data-open") && all[at].offsetWidth) { // you may have stepped to another project: go to that one
       const li = all[at], r = li.getBoundingClientRect(); opener = $("[data-open]", li);
       if (r.bottom < 90 || r.top > innerHeight - 60) li.scrollIntoView({ block: "center", behavior: "instant" });
     }
@@ -373,10 +382,12 @@ if (pd) {
   $("[data-pd-close]").addEventListener("click", shut); $$("[data-pd]").forEach(b => b.addEventListener("click", () => go(+b.dataset.pd)));
   pd.addEventListener("cancel", e => { e.preventDefault(); shut(); });
   pd.addEventListener("keydown", e => { if (e.key === "ArrowRight") go(1); if (e.key === "ArrowLeft") go(-1); });
-  if (canHover && !calm.matches) all.forEach(li => {
-    const p = $(".pic", li); if (!p) return;
-    li.addEventListener("pointermove", e => { const b = li.getBoundingClientRect(); p.classList.add("live"); p.style.setProperty("--ry", `${((e.clientX - b.left) / b.width - .5) * 11}deg`); p.style.setProperty("--rx", `${(.5 - (e.clientY - b.top) / b.height) * 9}deg`); });
-    li.addEventListener("pointerleave", () => { p.classList.remove("live"); p.style.removeProperty("--rx"); p.style.removeProperty("--ry"); });
+  // six projects first, the rest on request
+  const few = $("[data-few]"), sec = $("#projects");
+  few.addEventListener("click", () => {
+    const less = sec.classList.toggle("few"); few.setAttribute("aria-expanded", !less);
+    if (less) few.scrollIntoView({ block: "center", behavior: "instant" });
+    else if (!calm.matches) $$(".proj:nth-child(n+7),.more-h,.work>li", sec).forEach((x, i) => x.animate([{ transform: "translateY(34px)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 550, delay: Math.min(i, 8) * 45, easing: "cubic-bezier(.19,1,.22,1)", fill: "backwards" }));
   });
 }
 
@@ -444,22 +455,39 @@ c=c*(.42+.68*f)+g*.35-pow(1.-k,2.5)*.22;float a=smoothstep(0.,.16,k);gl_FragColo
 addEventListener("scroll", startMouse, { once: true, passive: true });
 addEventListener("load", () => setTimeout(startMouse, 2500));
 
-/* ---------- Client quotes ---------- */
-const voices = $("[data-voices]");
-if (voices) {
-  const q = $$("blockquote", voices), f = $$(".faces button", voices);
-  let now = 0, turns = 0, stopped = calm.matches, held = false, shown = false;
-  const say = i => {
-    if (i === now) return; now = i;
-    f.forEach((x, k) => { x.setAttribute("aria-pressed", k === i); q[k].classList.toggle("on", k === i); });
-    q.forEach(x => { x.textContent = t(x.dataset.t); }); rise(q[i]);
+/* ---------- Cursor: small dots wake up behind the page where it passes, then settle again ---------- */
+if (!calm.matches && matchMedia("(hover: hover) and (pointer: fine)").matches) {
+  const cv2 = document.createElement("canvas"), c2 = cv2.getContext("2d"), G = 24, R = 132, heat = new Map();
+  cv2.className = "trace"; cv2.setAttribute("aria-hidden", "true"); document.body.prepend(cv2);
+  let to = null, at = null, raf2 = 0, lastT = 0, power = 0, stamp = 0;
+  const fit = () => { const k = Math.min(2, devicePixelRatio || 1); cv2.width = innerWidth * k; cv2.height = innerHeight * k; c2.setTransform(k, 0, 0, k, 0, 0); };
+  const paint = now => {
+    const dt = Math.min(.05, (now - lastT) / 1000 || .016); lastT = now;
+    at.x += (to.x - at.x) * (1 - Math.exp(-13 * dt)); at.y += (to.y - at.y) * (1 - Math.exp(-13 * dt));
+    power += ((now - stamp < 140 ? 1 : 0) - power) * (1 - Math.exp(-(now - stamp < 140 ? 10 : 2.6) * dt));
+    const px = at.x + scrollX, py = at.y + scrollY;
+    // warm the dots around the cursor
+    for (let i = Math.ceil((px - R) / G); i * G <= px + R; i++) for (let j = Math.ceil((py - R) / G); j * G <= py + R; j++) {
+      const d = Math.hypot(i * G - px, j * G - py) / R; if (d >= 1) continue;
+      const e = (1 - d * d) ** 2 * power, k = i + "," + j, h = heat.get(k);
+      if (!h) heat.set(k, { x: i * G, y: j * G, e: 0, g: e }); else h.g = e;
+    }
+    c2.clearRect(0, 0, innerWidth, innerHeight); c2.fillStyle = root.dataset.theme === "dark" ? "#b1b493" : "#8f9369";
+    heat.forEach((h, k) => {
+      h.e += (h.g - h.e) * (1 - Math.exp(-(h.g > h.e ? 14 : 2.4) * dt)); h.g = 0;
+      if (h.e < .012 && now - stamp > 140) { heat.delete(k); return; }
+      // the dots lean away from the cursor, as if it pressed into the page
+      const dx = h.x - px, dy = h.y - py, d = Math.hypot(dx, dy) || 1, push = d < R ? 7 * power * Math.sin(Math.PI * d / R) : 0;
+      c2.globalAlpha = Math.min(.8, h.e * .95); c2.beginPath(); c2.arc(h.x - scrollX + dx / d * push, h.y - scrollY + dy / d * push, .9 + h.e * 1.7, 0, 7); c2.fill();
+    });
+    if (heat.size || now - stamp < 200) raf2 = requestAnimationFrame(paint); else { raf2 = 0; at = null; cv2.classList.remove("on"); }
   };
-  f.forEach((b, i) => b.addEventListener("click", () => { stopped = true; q[0].parentNode.setAttribute("aria-live", "polite"); say(i); }));
-  // Quotes change by themselves for two rounds; pointing at them, focusing or choosing one stops that.
-  voices.addEventListener("pointerenter", () => { held = true; }); voices.addEventListener("pointerleave", () => { held = false; });
-  voices.addEventListener("focusin", () => { stopped = true; });
-  new IntersectionObserver(([e]) => { shown = e.isIntersecting; }, { threshold: .4 }).observe(voices);
-  setInterval(() => { if (stopped || held || !shown || document.hidden || ++turns > 8) return; say((now + 1) % q.length); }, 6500);
+  fit(); addEventListener("resize", fit);
+  addEventListener("pointermove", e => {
+    if (e.pointerType !== "mouse") return;
+    to = { x: e.clientX, y: e.clientY }; at = at || { ...to }; stamp = performance.now();
+    if (!raf2) { cv2.classList.add("on"); lastT = stamp; raf2 = requestAnimationFrame(paint); }
+  }, { passive: true });
 }
 
 /* ---------- Contact form: sends the message to my inbox through web3forms.com ---------- */
@@ -493,6 +521,6 @@ $("form")?.addEventListener("submit", async e => {
 
 $$("[data-year]").forEach(e => { e.textContent = new Date().getFullYear(); });
 setLang(first);
-$$("[data-in],[data-lines]").forEach(e => seen.observe(e));
+$$("[data-in],[data-lines]").forEach(e => { const w = e.tagName === "FIGURE" ? e.parentNode : e; w._in = e; seen.observe(w); }); // a hidden picture is clipped to nothing, so watch the box around it
 frame();
 })();

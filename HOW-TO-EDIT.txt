@@ -18,7 +18,7 @@ Change a text
 Add a certificate
   Save three WebP files in assets/img/certs: name.webp (up to 1500 px wide),
   name-m.webp (900 x 630) and name-s.webp (600 x 420). Copy one <li> in the
-  certificates section of index.html, and add its "cert.name" text to
+  "all-certs" list of index.html, and add its "cert.name" text to
   assets/js/i18n.js.
 
 Contact form
@@ -35,8 +35,12 @@ Link to one language
   Add ?lang=fr, ?lang=tr or ?lang=en to the address.
 
 Change a skill
-  In index.html find the skills list. Change both numbers in data-dial="75"
-  and --v:75, and the number shown inside <strong>.
+  In index.html find the skills list. Each ring is split into one part for each
+  project under it. Copy a ring that has the same number of projects, then
+  change its icon, name and the data-show-project names.
+
+Certificates in the ring
+  The 8 best ones are in the ring; the others are in the "all-certs" list below.
 
 Change the picture at the top
   Replace assets/img/hero-896.webp and hero-600.webp, keeping the same names
