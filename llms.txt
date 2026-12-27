@@ -7,7 +7,7 @@
 - Based in: Ankara, Türkiye
 - Languages: English, French, Turkish, Kirundi, Kinyarwanda, Swahili
 - Research interests: computer vision, specifically object detection and visual language models
-- Founder of EDYsystem, and works as a developer under the name Paccy Developer
+- Founder of Paccy Labs (previously Paccy Developer): custom AI for business, modern websites and embedded hardware
 - Contact: https://pacifique.me/#contact
 
 ## Education
