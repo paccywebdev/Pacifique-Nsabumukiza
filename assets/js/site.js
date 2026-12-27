@@ -40,6 +40,7 @@ function setLang(l) {
   $$("[data-t]").forEach(e => { e.textContent = t(e.dataset.t); if (e.hasAttribute("data-fill")) fill(e); });
   attrs.forEach(a => $$(`[data-t-${a}]`).forEach(e => e.setAttribute(a, t(e.getAttribute("data-t-" + a)))));
   $$("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === l));
+  $(".langs .now").textContent = l.toUpperCase();
   onLang.forEach(f => f()); frame();
 }
 const LANGS = ["en", "fr", "tr"];
@@ -58,6 +59,23 @@ $$("[data-lang]").forEach(b => b.addEventListener("click", () => {
   store.set("lang", b.dataset.lang);
   transition("vt-lang", () => setLang(b.dataset.lang));
 }));
+
+
+/* ---------- Languages: one globe button ---------- */
+const langs = $(".langs"), globe = $(".globe");
+const langMenu = on => { langs.classList.toggle("open", on); globe.setAttribute("aria-expanded", on); };
+globe.addEventListener("click", () => langMenu(!langs.classList.contains("open")));
+$(".lang-list").addEventListener("click", e => { if (e.target.closest("button")) { langMenu(false); globe.focus({ preventScroll: true }); } });
+addEventListener("pointerdown", e => { if (!langs.contains(e.target)) langMenu(false); });
+langs.addEventListener("focusout", e => { if (e.relatedTarget && !langs.contains(e.relatedTarget)) langMenu(false); });
+langs.addEventListener("keydown", e => {
+  if (e.key === "Escape" && langs.classList.contains("open")) { e.stopPropagation(); langMenu(false); globe.focus(); return; }
+  const step = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (!step) return;
+  e.preventDefault(); langMenu(true);
+  const all = $$("[data-lang]"), i = all.indexOf(document.activeElement);
+  all[i < 0 ? all.findIndex(b => b.dataset.lang === lang) : (i + step + all.length) % all.length].focus();
+});
+addEventListener("scroll", () => { if (langs.classList.contains("open") && !langs.contains(document.activeElement)) langMenu(false); }, { passive: true });
 
 /* ---------- Dark mode ---------- */
 const themeBtn = $(".theme"), themeMeta = $("meta[name=theme-color]");

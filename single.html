@@ -28,9 +28,9 @@ d.dataset.theme=t;if(t==="dark")document.querySelector("meta[name=theme-color]")
 /* Fetch the two main fonts early. Skipped when the file is opened from a folder, where browsers block it */
 if(location.protocol!=="file:")["gabarito","hanken-grotesk"].forEach(function(f){var l=document.createElement("link");l.rel="preload";l.as="font";l.type="font/woff2";l.crossOrigin="";l.href="assets/fonts/"+f+"-latin-wght-normal.woff2";document.head.append(l)})
 </script>
-<link rel="stylesheet" href="assets/css/site.css?v=0471cbc1">
+<link rel="stylesheet" href="assets/css/site.css?v=6bc00710">
 <script src="assets/js/i18n.js?v=a5d937e9" defer onerror="document.documentElement.classList.remove('js')"></script>
-<script src="assets/js/site.js?v=a7e82b09" defer onerror="document.documentElement.classList.remove('js')"></script>
+<script src="assets/js/site.js?v=210f93bf" defer onerror="document.documentElement.classList.remove('js')"></script>
 </head>
 <body>
 <a class="skip" href="#main" data-t="skip">Skip to content</a>
@@ -45,10 +45,13 @@ if(location.protocol!=="file:")["gabarito","hanken-grotesk"].forEach(function(f)
       <a href="index.html#skills" style="--i:4" data-t="nav.skills">Skills</a>
       <a href="#contact" style="--i:5" data-t="nav.contact">Contact</a>
     </nav>
-    <div class="langs" role="group" aria-label="Language" data-t-aria-label="lang.label">
-      <button type="button" data-lang="en" lang="en" aria-label="EN, English" aria-pressed="true">EN</button>
-      <button type="button" data-lang="fr" lang="fr" aria-label="FR, Français" aria-pressed="false">FR</button>
-      <button type="button" data-lang="tr" lang="tr" aria-label="TR, Türkçe" aria-pressed="false">TR</button>
+    <div class="langs">
+      <button type="button" class="globe" aria-expanded="false" aria-controls="langs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><ellipse cx="12" cy="12" rx="4" ry="9.2"/><path d="M3.4 9h17.2M3.4 15h17.2"/></svg><span class="only-sr" data-t="lang.label">Language</span> <span class="now">EN</span></button>
+      <div class="lang-list" id="langs">
+        <button type="button" data-lang="en" lang="en" aria-pressed="true">English</button>
+        <button type="button" data-lang="fr" lang="fr" aria-pressed="false">Français</button>
+        <button type="button" data-lang="tr" lang="tr" aria-pressed="false">Türkçe</button>
+      </div>
     </div>
     <button type="button" class="icon theme" aria-label="Dark mode" data-t-aria-label="theme" aria-pressed="false">
       <svg class="moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 14.3A8.7 8.7 0 0 1 9.7 3.5a8.7 8.7 0 1 0 10.8 10.8z"/></svg>
