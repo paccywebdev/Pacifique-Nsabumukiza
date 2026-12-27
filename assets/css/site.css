@@ -482,5 +482,9 @@ form[aria-busy=true] .btn{opacity:.6;pointer-events:none}
 }
 @media print{.top,.contact form,.arrows{display:none}}
 
+/* skills: two rows first, the rest on request */
+.js .brief .skills li:nth-child(n+9),.js .brief .tools-h,.js .brief .tools{display:none}
+@media(max-width:1180px){.js .brief .skills li:nth-child(n+7){display:none}}
+
 /* junior label: fits the frame on phones */
 @media(max-width:760px){.scan.inside b{font-size:.8rem;left:50%;translate:-50% 0;padding-inline:9px}}

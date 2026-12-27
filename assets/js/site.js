@@ -391,6 +391,16 @@ if (pd) {
   });
 }
 
+
+/* ---------- Skills: a few first, the rest on request ---------- */
+const brief = $("[data-brief]");
+if (brief) brief.addEventListener("click", () => {
+  const sec = $("#skills"), shown = $$(".skills li", sec).filter(x => x.offsetParent).length, less = sec.classList.toggle("brief");
+  brief.setAttribute("aria-expanded", !less);
+  if (less) brief.scrollIntoView({ block: "center", behavior: "instant" });
+  else if (!calm.matches) [...$$(".skills li", sec).slice(shown), ...$$(".tools-h,.tools>div", sec)].forEach((x, i) => x.animate([{ transform: "translateY(34px)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 550, delay: Math.min(i, 8) * 45, easing: "cubic-bezier(.19,1,.22,1)", fill: "backwards" }));
+});
+
 /* ---------- 3D mouse: drawn live in a small canvas, its wheel rolls with the page ---------- */
 const m3 = $(".mouse3d"), cv = m3 && $("canvas", m3);
 // prepared once the page has settled, or at the first scroll, so it never slows the opening
