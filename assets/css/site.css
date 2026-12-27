@@ -486,5 +486,7 @@ form[aria-busy=true] .btn{opacity:.6;pointer-events:none}
 .js .brief .skills li:nth-child(n+9),.js .brief .tools-h,.js .brief .tools{display:none}
 @media(max-width:1180px){.js .brief .skills li:nth-child(n+7){display:none}}
 
+.news{display:inline-block;margin-top:14px;padding-block:6px;font-weight:650;color:var(--ink);text-decoration:none;border-bottom:2px solid var(--accent)}
+
 /* junior label: fits the frame on phones */
 @media(max-width:760px){.scan.inside b{font-size:.8rem;left:50%;translate:-50% 0;padding-inline:9px}}
