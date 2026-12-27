@@ -1,5 +1,5 @@
 Pacifique Nsabumukiza: portfolio
-https://paccywebdev.github.io/Pacifique-Nsabumukiza/
+https://pacifique.me/
 
 Plain HTML, CSS and JavaScript. No framework and no build step.
 

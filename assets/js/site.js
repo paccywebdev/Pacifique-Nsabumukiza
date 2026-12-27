@@ -31,7 +31,7 @@ function fill(el) { if (!calm.matches) words(el, w => { const s = document.creat
 const english = {}, attrs = ["aria-label", "alt", "content"];
 $$("[data-t]").forEach(e => { english[e.dataset.t] ??= e.textContent; });
 attrs.forEach(a => $$(`[data-t-${a}]`).forEach(e => { english[e.getAttribute("data-t-" + a)] ??= e.getAttribute(a); }));
-Object.assign(english, { "scan.face": "Pacifique", "scan.suit": "Computer engineer", "scan.hands": "Builder", "form.busy": "Sending. This can take a few seconds.", "form.slow": "Still sending. Please keep this page open, or", "form.done": "Thank you, your message has arrived. I will reply soon.", "form.fail": "The message could not be sent. Your text is still here:", "form.mail": "send it by email instead" });
+Object.assign(english, { "scan.face": "Pacifique", "scan.suit": "Junior computer engineering student", "scan.hands": "Builder", "form.busy": "Sending. This can take a few seconds.", "form.slow": "Still sending. Please keep this page open, or", "form.done": "Thank you, your message has arrived. I will reply soon.", "form.fail": "The message could not be sent. Your text is still here:", "form.mail": "send it by email instead" });
 let lang = "en";
 const t = k => (lang !== "en" && window.I18N?.[lang]?.[k]) || english[k] || "";
 const onLang = [];

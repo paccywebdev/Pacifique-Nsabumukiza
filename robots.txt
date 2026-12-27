@@ -3,4 +3,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://paccywebdev.github.io/Pacifique-Nsabumukiza/sitemap.xml
+Sitemap: https://pacifique.me/sitemap.xml
