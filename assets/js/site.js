@@ -40,7 +40,6 @@ function setLang(l) {
   $$("[data-t]").forEach(e => { e.textContent = t(e.dataset.t); if (e.hasAttribute("data-fill")) fill(e); });
   attrs.forEach(a => $$(`[data-t-${a}]`).forEach(e => e.setAttribute(a, t(e.getAttribute("data-t-" + a)))));
   $$("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === l));
-  $(".langs .now").textContent = l.toUpperCase();
   onLang.forEach(f => f()); frame();
 }
 const LANGS = ["en", "fr", "tr"];
@@ -60,22 +59,94 @@ $$("[data-lang]").forEach(b => b.addEventListener("click", () => {
   transition("vt-lang", () => setLang(b.dataset.lang));
 }));
 
-
-/* ---------- Languages: one globe button ---------- */
-const langs = $(".langs"), globe = $(".globe");
-const langMenu = on => { langs.classList.toggle("open", on); globe.setAttribute("aria-expanded", on); };
-globe.addEventListener("click", () => langMenu(!langs.classList.contains("open")));
-$(".lang-list").addEventListener("click", e => { if (e.target.closest("button")) { langMenu(false); globe.focus({ preventScroll: true }); } });
+/* ---------- Languages: a 3D globe, the flags roll out beside it ----------
+   assets/img/world.webp is a flat map: red = land, green = which country (90 UK, 170 France, 250 Türkiye). */
+const langs = $(".langs"), globeBtn = $(".globe"), flags = $$("[data-lang]");
+const PLACE = { en: { lon: -3, lat: 54, id: 90 }, fr: { lon: 2.5, lat: 46.6, id: 170 }, tr: { lon: 35, lat: 39, id: 250 } };
+const TILT = 42 * Math.PI / 180, MW = 1024, MH = 512;
+let world = null;
+/* one ball: every pixel remembers its latitude and how far it sits from the middle, so a turn is only a lookup */
+function ball(cv, size) {
+  const n = Math.round(size * Math.min(devicePixelRatio || 1, 2)), g = cv.getContext("2d"), r = n / 2 - 1, px = [];
+  cv.width = cv.height = n;
+  const img = g.createImageData(n, n), st = Math.sin(TILT), ct = Math.cos(TILT);
+  for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
+    const x = (i + .5 - n / 2) / r, y = (n / 2 - j - .5) / r, d = Math.hypot(x, y);
+    if (d > 1 + 1 / r) continue;
+    const k = d > .999 ? .999 / d : 1, X = x * k, Y = y * k, z = Math.sqrt(Math.max(0, 1 - X * X - Y * Y));
+    const lat = Math.asin(z * st + Y * ct), off = Math.atan2(X, z * ct - Y * st);
+    const lit = Math.max(0, X * -.5 + Y * .6 + z * .62), h = Math.max(0, X * -.36 + Y * .43 + z * .83);
+    px.push((j * n + i) * 4, Math.min(MH - 1, ((.5 - lat / Math.PI) * MH) | 0) * MW, off / (2 * Math.PI) * MW, .5 + .62 * lit, Math.pow(h, 26) * 70, Math.min(1, Math.max(0, (1 - d) * r + .5)) * 255);
+  }
+  return (lon, id) => {
+    if (!world) return;
+    const dark = root.dataset.theme === "dark", sea = dark ? [58, 61, 52] : [226, 229, 214], land = dark ? [150, 154, 122] : [139, 144, 104], hot = dark ? [255, 255, 255] : [38, 41, 24], D = img.data, c = (lon / 360 + .5) * MW;
+    for (let a = 0; a < px.length; a += 6) {
+      const p = px[a], q = (px[a + 1] + ((Math.floor(px[a + 2] + c) % MW + MW) % MW)) * 4, l = world[q] / 255, on = Math.abs(world[q + 1] - id) < 20 ? 1 : 0, s = px[a + 3], w = px[a + 4];
+      for (let e = 0; e < 3; e++) { const v = on ? hot[e] : sea[e] + (land[e] - sea[e]) * l; D[p + e] = v * s + w; }
+      D[p + 3] = px[a + 5];
+    }
+    g.putImageData(img, 0, 0);
+  };
+}
+const draw = ball($("canvas", globeBtn), 96);
+const spin = { lon: 0, from: 0, to: 0, len: 1, id: 90 };
+let raf = 0, t0 = 0, shut = 0;
+function turn(now) {
+  const k = Math.min(1, (now - t0) / spin.len);
+  spin.lon = spin.from + (spin.to - spin.from) * (1 - Math.pow(1 - k, 4));
+  draw(spin.lon, spin.id);
+  raf = k < 1 ? requestAnimationFrame(turn) : 0;
+}
+/* turn the short way round to a language's country, or a long way with "extra" degrees */
+function goTo(l, extra = 0, len = 700) {
+  const p = PLACE[l], gap = ((p.lon - spin.lon) % 360 + 540) % 360 - 180;
+  spin.id = p.id; spin.from = spin.lon; spin.to = spin.lon + gap + extra;
+  spin.len = calm.matches ? 1 : len; t0 = performance.now(); if (!raf) raf = requestAnimationFrame(turn);
+}
+function langMenu(on) {
+  if (on === langs.classList.contains("open")) return;
+  clearTimeout(shut);
+  langs.classList.toggle("open", on); globeBtn.setAttribute("aria-expanded", on);
+  if (!on) { goTo(lang); return; }
+  if (calm.matches) return;
+  goTo(lang, 360, 1300);
+  /* the flags roll out from behind the globe, one after the other */
+  const from = globeBtn.getBoundingClientRect(), mid = from.left + from.width / 2;
+  [...flags].reverse().forEach((b, i) => {
+    const r = b.getBoundingClientRect(), dx = mid - r.left - r.width / 2;
+    b.animate([{ transform: `translate(${dx}px,0) scale(.2)`, opacity: 0 }, { transform: `translate(${dx * .5}px,-9px) scale(.75)`, opacity: 1, offset: .45 }, { transform: "none", opacity: 1 }], { duration: 620, delay: i * 70, easing: "cubic-bezier(.19,1,.22,1)", fill: "backwards" });
+  });
+}
+globeBtn.addEventListener("click", () => langMenu(!langs.classList.contains("open")));
+flags.forEach(b => {
+  b.addEventListener("pointerenter", e => { if (e.pointerType === "mouse" && langs.classList.contains("open")) goTo(b.dataset.lang); });
+  b.addEventListener("focus", () => { if (b.matches(":focus-visible")) goTo(b.dataset.lang); });
+  b.addEventListener("click", () => { clearTimeout(shut); goTo(b.dataset.lang, 0, 600); shut = setTimeout(() => { langMenu(false); globeBtn.focus({ preventScroll: true }); }, calm.matches ? 0 : 700); });
+});
 addEventListener("pointerdown", e => { if (!langs.contains(e.target)) langMenu(false); });
 langs.addEventListener("focusout", e => { if (e.relatedTarget && !langs.contains(e.relatedTarget)) langMenu(false); });
 langs.addEventListener("keydown", e => {
-  if (e.key === "Escape" && langs.classList.contains("open")) { e.stopPropagation(); langMenu(false); globe.focus(); return; }
-  const step = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (!step) return;
+  if (e.key === "Escape" && langs.classList.contains("open")) { e.stopPropagation(); langMenu(false); globeBtn.focus(); return; }
+  const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (!step) return;
   e.preventDefault(); langMenu(true);
-  const all = $$("[data-lang]"), i = all.indexOf(document.activeElement);
-  all[i < 0 ? all.findIndex(b => b.dataset.lang === lang) : (i + step + all.length) % all.length].focus();
+  const i = flags.indexOf(document.activeElement);
+  flags[i < 0 ? flags.findIndex(b => b.dataset.lang === lang) : (i + step + 3) % 3].focus();
 });
 addEventListener("scroll", () => { if (langs.classList.contains("open") && !langs.contains(document.activeElement)) langMenu(false); }, { passive: true });
+const map = new Image();
+map.onload = () => {
+  const c = document.createElement("canvas"); c.width = MW; c.height = MH;
+  const g = c.getContext("2d", { willReadFrequently: true }); g.drawImage(map, 0, 0);
+  try { world = g.getImageData(0, 0, MW, MH).data; } catch { return; }
+  spin.lon = PLACE[lang].lon; spin.id = PLACE[lang].id; draw(spin.lon, spin.id);
+};
+map.src = "assets/img/world.webp";
+new MutationObserver(() => { if (!raf) draw(spin.lon, spin.id); }).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+onLang.push(() => {
+  const b = flags.find(f => f.dataset.lang === lang);
+  $("img", globeBtn).src = $("img", b).getAttribute("src"); $(".now", globeBtn).textContent = b.textContent.trim(); goTo(lang);
+});
 
 /* ---------- Dark mode ---------- */
 const themeBtn = $(".theme"), themeMeta = $("meta[name=theme-color]");

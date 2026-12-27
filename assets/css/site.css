@@ -488,19 +488,28 @@ form[aria-busy=true] .btn{opacity:.6;pointer-events:none}
 
 .news{display:inline-block;margin-top:14px;padding-block:6px;font-weight:650;color:var(--ink);text-decoration:none;border-bottom:2px solid var(--accent)}
 
-/* languages: one globe button, the choices open under it */
-.only-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* languages: a small 3D globe in the header; the flags roll out beside it, inside the bar, so nothing covers the photo */
+html:not(.js) .langs{display:none}
 .langs{position:relative}
-.langs .globe{display:flex;align-items:center;gap:7px;min-width:44px;height:44px;padding-inline:8px;color:var(--ink);text-decoration:none}
-.globe svg{width:23px;height:23px;transition:transform .7s var(--out)}
-.langs.open .globe svg{transform:rotate(30deg)}
-.lang-list{position:absolute;top:calc(100% + 6px);right:0;min-width:168px;padding:8px;background:var(--bg);border:1px solid color-mix(in srgb,var(--ink) 16%,transparent);border-radius:8px;box-shadow:0 18px 44px rgb(0 0 0/.18);display:grid;visibility:hidden;opacity:0;transform:translateY(-8px);transition:opacity .2s,transform .35s var(--out),visibility 0s .2s}
-.langs.open .lang-list{visibility:visible;opacity:1;transform:none;transition:opacity .2s,transform .35s var(--out)}
-.langs .lang-list button{display:flex;align-items:center;justify-content:space-between;gap:18px;width:100%;height:46px;padding-inline:14px;border-radius:5px;font-size:1rem;color:var(--ink);text-decoration:none}
-.langs .lang-list button[aria-pressed=true]{background:color-mix(in srgb,var(--accent) 34%,transparent)}
-.langs .lang-list button[aria-pressed=true]::after{content:"";width:6px;height:12px;border:solid currentColor;border-width:0 2.4px 2.4px 0;transform:rotate(45deg) translate(-2px,-2px)}
-@media(hover:hover){.globe:hover svg{transform:rotate(30deg)}.langs .lang-list button:hover{background:color-mix(in srgb,var(--accent) 20%,transparent)}.langs .lang-list button[aria-pressed=true]:hover{background:color-mix(in srgb,var(--accent) 34%,transparent)}}
+.langs .globe{position:relative;z-index:2;display:grid;place-items:center;width:58px;height:52px;padding:0}
+.globe canvas{width:36px;height:36px;transition:transform .6s var(--out),box-shadow .4s;border-radius:50%}
+.langs.open .globe canvas{transform:scale(1.83)}
+.globe img{position:absolute;right:6px;bottom:4px;width:17px;height:17px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px var(--bg),0 2px 5px rgb(0 0 0/.35);transition:transform .3s var(--out),opacity .2s}
+.langs.open .globe img{opacity:0;transform:scale(.3)}
+@media(hover:hover){.langs:not(.open) .globe:hover canvas{transform:scale(1.12)}}
+.lang-list{--w:80px;position:absolute;z-index:1;right:0;top:50%;height:72px;margin-top:-36px;padding-right:72px;display:flex;align-items:center;background:var(--bg);visibility:hidden;opacity:0;transition:opacity .2s,visibility 0s .2s}
+.langs.open .lang-list{visibility:visible;opacity:1;transition:opacity .15s}
+.langs .lang-list button{width:var(--w);min-width:0;height:70px;padding:0;display:grid;justify-items:center;align-content:center;gap:4px;font-size:.82rem;font-weight:600;line-height:1.1;color:var(--ink);text-decoration:none}
+.lang-list button img{width:40px;height:40px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1px rgb(0 0 0/.12),0 4px 10px rgb(0 0 0/.25);transition:transform .35s var(--out)}
+.lang-list button[aria-pressed=true] img{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--brand)}
+@media(hover:hover){.lang-list button:hover img{transform:translateY(-2px) scale(1.1)}}
+@media(max-width:420px){.lang-list{--w:64px;padding-right:66px}}
+@media(max-width:370px){.lang-list{--w:48px;padding-right:62px}.lang-list button img{width:36px;height:36px}.langs .lang-list button{font-size:.76rem}}
 @media(min-width:300px){.logo b{display:block}}
+.nav{transition:opacity .25s}
+@media(min-width:1021px){.top:has(.langs.open) .nav{opacity:0;pointer-events:none}}
+/* on a computer the open globe is larger and hangs a little below the bar, beside the photo, never on the face */
+@media(min-width:1021px){.langs.open .globe canvas{transform:translateY(17px) scale(2.67);box-shadow:0 5px 9px rgb(0 0 0/.24)}.lang-list{padding-right:92px}}
 
 /* junior label: fits the frame on phones */
 @media(max-width:760px){.scan.inside b{font-size:.8rem;left:50%;translate:-50% 0;padding-inline:9px}}
