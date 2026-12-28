@@ -439,6 +439,9 @@ form[aria-busy=true] .btn{opacity:.6;pointer-events:none}
 .foot ul{display:flex;flex-wrap:wrap;gap:0 24px}
 .foot a{display:inline-block;padding-block:10px;color:var(--on-deep);text-decoration:none}
 .foot p{padding-block:10px}
+.foot .so a{display:grid;place-items:center;width:44px;height:44px;padding:0;border-radius:10px;transition:color .2s,background .2s}
+.foot ul:has(.so){gap:0 4px;align-items:center;margin-left:-11px}
+@media(hover:hover){.foot .so a:hover{color:var(--accent);background:rgba(255,255,255,.07)}}
 @media(hover:hover){.foot a:hover{text-decoration:underline}}
 
 /* ---------- Studio page (single.html) ---------- */
